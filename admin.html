@@ -8,137 +8,234 @@
 <link rel="icon" href="icone-ouro.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
 <style>
-:root{--esc:#262B1E;--oliva:#3E4533;--ouro:#D9B44A;--ouro2:#9C7A22;--bg:#F5F4EE;--card:#fff;--ink:#1B1F15;--mute:#6B705F;--line:#E3E0D4;--erro:#B3261E;--ok:#2F7D4A}
-*{box-sizing:border-box;min-width:0}
+:root{--esc:#20251A;--esc2:#2C3223;--oliva:#3E4533;--ouro:#D9B44A;--ouro2:#9C7A22;--bg:#F3F2EC;--card:#fff;--ink:#1B1F15;--mute:#6B705F;--line:#E4E1D6;--erro:#B3261E;--ok:#2F7D4A;--sombra:0 1px 2px rgba(20,24,14,.05),0 10px 30px -18px rgba(20,24,14,.25)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 'Nunito Sans',system-ui,sans-serif}
 h1,h2,h3{margin:0;line-height:1.15}
 button,input,select,textarea{font:inherit;color:inherit}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700;cursor:pointer;text-decoration:none}
-.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:#1B1F15}.btn.esc{background:var(--esc);border-color:var(--esc);color:#fff}
-.btn.perigo{color:var(--erro);border-color:#E6B8B4}.btn.peq{min-height:34px;padding:0 12px;font-size:13px}
-.btn:disabled{opacity:.5;cursor:wait}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,transform .15s}
+.btn:hover{background:#F7F6F1}.btn:active{transform:translateY(1px)}
+.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:#1B1F15}.btn.ouro:hover{background:#E4C360}
+.btn.esc{background:var(--esc);border-color:var(--esc);color:#fff}.btn.esc:hover{background:var(--oliva)}
+.btn.perigo{color:var(--erro);border-color:#EBC5C1;background:#fff}
+.btn.peq{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn:disabled{opacity:.55;cursor:wait}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
-.topo{background:var(--esc);color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.marca{display:flex;align-items:center;gap:10px}.marca img{width:36px}
-.marca b{font:600 20px/1 'EB Garamond',serif;letter-spacing:.06em;color:#E9E3C4}.marca small{display:block;font-size:11px;color:var(--ouro);letter-spacing:.08em;margin-top:2px}
-.abas{display:flex;gap:6px}.abas button{background:none;border:0;color:#C9C8B6;font-weight:800;padding:10px 14px;border-radius:999px;cursor:pointer}
-.abas button[aria-pressed=true]{background:#fff;color:var(--esc)}
-main{max-width:1180px;margin:0 auto;padding:24px max(4vw,16px) 80px}
-.caixa{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-label{display:grid;gap:4px;font-size:12px;font-weight:800;color:var(--mute);letter-spacing:.02em}
-input,select,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;background:#FBFAF6;padding:8px 12px;font-size:16px;font-weight:600;color:var(--ink)}
-textarea{min-height:110px;resize:vertical;font-weight:500}
-.msg{padding:10px 14px;border-radius:10px;font-weight:700;display:none}.msg.on{display:block}
+label{display:grid;gap:6px;font-size:13px;font-weight:700;color:var(--mute)}
+input,select,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:#FBFAF7;padding:10px 14px;font-size:16px;font-weight:600;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 3px rgba(217,180,74,.25);background:#fff}
+textarea{min-height:120px;resize:vertical;font-weight:500;line-height:1.5}
+.msg{padding:12px 16px;border-radius:12px;font-weight:700;display:none;margin-bottom:16px}.msg.on{display:block}
 .msg.erro{background:#FBEAE8;color:var(--erro)}.msg.ok{background:#E7F3EA;color:var(--ok)}
-/* login */
-#login{max-width:400px;margin:10vh auto;display:grid;gap:14px}
-/* lista */
-.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.barra input{min-width:220px}
-.lista{display:grid;gap:10px}
-.item{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
-.item img,.item .semfoto{width:96px;height:72px;border-radius:10px;object-fit:cover;background:#E9E6DA;display:grid;place-items:center;font-size:11px;color:var(--mute);text-align:center}
-.item h3{font-size:16px}.item .meta{font-size:13px;color:var(--mute)}
-.selos{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-.selo{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#EEECE3;color:var(--mute)}
-.selo.disp{background:#E7F3EA;color:var(--ok)}.selo.res{background:#FFF3D6;color:#8A6400}.selo.vend{background:#FBEAE8;color:var(--erro)}.selo.dest{background:var(--ouro);color:#1B1F15}
-.item .acoes{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-@media(max-width:640px){.item{grid-template-columns:72px minmax(0,1fr)}.item img,.item .semfoto{width:72px;height:56px}.item .acoes{grid-column:1/-1;justify-content:flex-start}}
-.vazio{padding:40px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:16px}
-/* formulário */
-.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.g2{grid-column:span 2}.g4{grid-column:1/-1}
-@media(max-width:760px){.grade{grid-template-columns:1fr 1fr}.g2{grid-column:1/-1}}
-fieldset{border:0;padding:0;margin:0 0 22px}legend{font-weight:800;font-size:17px;margin-bottom:12px}
-.checks{display:flex;gap:18px;flex-wrap:wrap}.checks label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);letter-spacing:0}
-.checks input{min-height:auto;width:20px;height:20px}
-.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
-.foto{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#E9E6DA}
-.foto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.foto .capa{position:absolute;top:6px;left:6px;background:var(--ouro);color:#1B1F15;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
-.foto .ctl{display:flex;justify-content:space-between;padding:6px;gap:4px;background:#fff}
-.foto .ctl button{min-width:34px;min-height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:800;font-size:13px}
-.envio{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mute);cursor:pointer;display:block}
-.envio input{display:none}
-.rodape-form{position:sticky;bottom:0;background:var(--bg);padding:12px 0;display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--line);flex-wrap:wrap}
-/* leads */
-.lead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;gap:6px}
-.lead.feito{opacity:.6}.lead .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
-.lead pre{white-space:pre-wrap;font:inherit;margin:0;color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+ <symbol id="i-olho" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-sair" viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h11"/></symbol>
+ <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+ <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-voltar" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+ <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></symbol>
+</svg>
 
+<style>
+#login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.l-foto{position:relative;background:#1C2015 url(teresina-poster.jpg) center/cover;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:40px}
+.l-foto::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,21,12,.55),rgba(18,21,12,.15) 40%,rgba(18,21,12,.85))}
+.l-foto>*{position:relative}
+.l-foto img{width:170px}
+.l-foto h2{font-size:clamp(26px,3vw,36px);max-width:14em}.l-foto p{color:#D8D6C6;margin:8px 0 0}
+.l-form{display:grid;place-items:center;padding:40px 24px}
+.l-form form{width:min(100%,380px);display:grid;gap:16px}
+.l-form h1{font-size:28px}.l-form .sub{color:var(--mute);margin:-8px 0 8px}
+.l-form .btn{width:100%;min-height:50px;font-size:16px}
+@media(max-width:820px){#login{grid-template-columns:1fr}.l-foto{min-height:220px;padding:24px}.l-foto h2{font-size:22px}}
+</style>
 <section id="login" hidden>
-  <div style="text-align:center"><img src="icone-ouro.png" alt="" width="56"><h1 style="font:600 28px 'EB Garamond',serif;letter-spacing:.06em;color:var(--oliva)">MONTESE</h1><p style="color:var(--mute);margin:4px 0 0">Painel da imobiliária</p></div>
-  <form class="caixa" id="formLogin" style="display:grid;gap:12px">
-    <label>E-mail<input type="email" id="lEmail" required autocomplete="username"></label>
+  <div class="l-foto"><img src="logo.png" alt="Montese Imóveis"><div><h2>Seus imóveis, suas fotos e seus contatos em um só lugar.</h2><p>Painel exclusivo da Montese Imóveis · CRECI-PI 0679</p></div></div>
+  <div class="l-form"><form id="formLogin">
+    <div><h1>Entrar no painel</h1></div><p class="sub">Use o e-mail e a senha cadastrados.</p>
+    <label>E-mail<input type="email" id="lEmail" required autocomplete="username" placeholder="seu@email.com"></label>
     <label>Senha<input type="password" id="lSenha" required autocomplete="current-password"></label>
+    <div class="msg erro" id="lErro" style="margin:0"></div>
     <button class="btn esc" type="submit" id="bEntrar">Entrar</button>
-    <div class="msg erro" id="lErro"></div>
-  </form>
+  </form></div>
 </section>
 
+<style>
+#app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.lado{background:var(--esc);color:#D8D6C6;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.marca{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}.marca img{width:38px}
+.marca b{display:block;font:600 21px/1 'EB Garamond',serif;letter-spacing:.06em;color:#E9E3C4}.marca small{display:block;font-size:11px;color:var(--ouro);letter-spacing:.1em;margin-top:3px;font-weight:700}
+.nav{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:12px;border:0;background:none;color:#D8D6C6;font-weight:700;text-align:left;cursor:pointer;text-decoration:none;width:100%}
+.nav:hover{background:var(--esc2);color:#fff}.nav[aria-pressed=true]{background:var(--ouro);color:#1B1F15}
+.nav .cont{margin-left:auto;background:#C0392B;color:#fff;font-size:12px;border-radius:999px;padding:1px 8px}
+.nav .cont:empty{display:none}
+.lado .fim{margin-top:auto;display:grid;gap:6px;border-top:1px solid #3A402E;padding-top:12px}
+.quem{font-size:12px;color:#9FA389;padding:0 14px 6px;overflow:hidden;text-overflow:ellipsis}
+.conteudo{padding:28px clamp(16px,3vw,40px) 90px;max-width:1240px;width:100%}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.cab h1{font-size:28px}.cab p{margin:4px 0 0;color:var(--mute)}
+@media(max-width:860px){#app{grid-template-columns:1fr}.lado{position:sticky;top:0;z-index:20;height:auto;flex-direction:row;align-items:center;padding:10px 12px;gap:4px;overflow-x:auto}
+.marca{padding:0 8px 0 0}.marca div{display:none}.nav{width:auto;padding:0 12px;white-space:nowrap}.lado .fim{margin:0 0 0 auto;border:0;padding:0;display:flex}.quem{display:none}.nav span.t{display:none}}
+</style>
 <div id="app" hidden>
-<header class="topo">
-  <div class="marca"><img src="icone-ouro.png" alt=""><div><b>MONTESE</b><small>PAINEL DE IMÓVEIS</small></div></div>
-  <nav class="abas"><button type="button" data-aba="imoveis" aria-pressed="true">Imóveis</button><button type="button" data-aba="leads" aria-pressed="false">Contatos <span id="nLeads"></span></button></nav>
-  <div style="display:flex;gap:8px"><a class="btn peq" href="./" target="_blank">Ver site</a><button class="btn peq" type="button" id="sair">Sair</button></div>
-</header>
-<main>
-  <div class="msg" id="aviso"></div>
+  <aside class="lado">
+    <div class="marca"><img src="icone-ouro.png" alt=""><div><b>MONTESE</b><small>PAINEL</small></div></div>
+    <button class="nav" type="button" data-aba="imoveis" aria-pressed="true"><svg class="ico"><use href="#i-casa"/></svg><span class="t">Imóveis</span></button>
+    <button class="nav" type="button" data-aba="leads" aria-pressed="false"><svg class="ico"><use href="#i-chat"/></svg><span class="t">Contatos</span><span class="cont" id="nLeads"></span></button>
+    <div class="fim">
+      <div class="quem" id="quem"></div>
+      <a class="nav" href="./" target="_blank" rel="noopener"><svg class="ico"><use href="#i-olho"/></svg><span class="t">Ver o site</span></a>
+      <button class="nav" type="button" id="sair"><svg class="ico"><use href="#i-sair"/></svg><span class="t">Sair</span></button>
+    </div>
+  </aside>
+  <main class="conteudo">
+    <div class="msg" id="aviso"></div>
 
-  <section id="abaImoveis">
-    <div class="barra"><h2>Imóveis (<span id="nImoveis">0</span>)</h2>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><input id="busca" placeholder="Buscar por título, bairro ou código"><button class="btn ouro" type="button" id="novo">+ Cadastrar imóvel</button></div></div>
-    <div class="lista" id="lista"></div>
-  </section>
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--sombra)}
+.stat b{display:block;font-size:28px;line-height:1.1}.stat span{font-size:13px;color:var(--mute);font-weight:700}
+.stat.ouro{background:var(--esc);color:#fff}.stat.ouro span{color:var(--ouro)}
+@media(max-width:760px){.stats{grid-template-columns:1fr 1fr}}
+.filtros{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;align-items:center}
+.busca{position:relative;flex:1 1 260px}.busca .ico{position:absolute;left:14px;top:14px;color:var(--mute)}.busca input{padding-left:42px;background:#fff}
+.filtros select{width:auto;background:#fff}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px}
+.im{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column}
+.im .capa{position:relative;aspect-ratio:4/3;background:#E7E4D8;display:grid;place-items:center;color:var(--mute);font-size:13px;font-weight:700;cursor:pointer;border:0;padding:0;width:100%}
+.im .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.im .capa .ico{width:34px;height:34px;display:block;margin:0 auto 4px}
+.selos{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap}
+.selo{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--mute)}
+.selo.disp{background:#2F7D4A;color:#fff}.selo.res{background:#E9A800;color:#1B1F15}.selo.vend{background:var(--erro);color:#fff}.selo.dest{background:var(--ouro);color:#1B1F15}.selo.ocu{background:#1B1F15;color:#fff}
+.nfotos{position:absolute;right:10px;bottom:10px;background:rgba(20,24,14,.75);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.im .inf{padding:14px 16px 16px;display:grid;gap:4px;flex:1}
+.im .ref{font-size:12px;font-weight:800;color:var(--ouro2);letter-spacing:.03em}
+.im h3{font-size:16px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.im .loc{display:flex;gap:4px;align-items:center;color:var(--mute);font-size:13px}.im .loc .ico{width:14px;height:14px}
+.im .preco{font-size:20px;font-weight:800;margin-top:4px}
+.im .acoes{display:flex;gap:8px;padding:0 16px 16px}.im .acoes .btn{flex:1}
+.vazio{grid-column:1/-1;padding:48px 24px;text-align:center;color:var(--mute);background:var(--card);border-radius:18px;box-shadow:var(--sombra)}
+.vazio .btn{margin-top:14px}
+</style>
+    <section id="abaImoveis">
+      <div class="cab"><div><h1>Imóveis</h1><p>Cadastre, edite e acompanhe os imóveis do site.</p></div>
+        <button class="btn ouro" type="button" id="novo"><svg class="ico"><use href="#i-mais"/></svg>Cadastrar imóvel</button></div>
+      <div class="stats">
+        <div class="stat"><b id="sTotal">0</b><span>Imóveis cadastrados</span></div>
+        <div class="stat"><b id="sDisp">0</b><span>No site agora</span></div>
+        <div class="stat"><b id="sDest">0</b><span>Em destaque</span></div>
+        <div class="stat ouro"><b id="sLeads">0</b><span>Contatos a responder</span></div>
+      </div>
+      <div class="filtros">
+        <div class="busca"><svg class="ico"><use href="#i-busca"/></svg><input id="busca" placeholder="Buscar por título, bairro ou código" aria-label="Buscar imóveis"></div>
+        <select id="fStatus" aria-label="Filtrar por situação"><option value="">Todas as situações</option><option value="disponivel">Disponíveis</option><option value="reservado">Reservados</option><option value="vendido">Vendidos</option></select>
+      </div>
+      <div class="grade" id="lista"></div>
+    </section>
 
-  <section id="abaForm" hidden>
-    <div class="barra"><h2 id="fTitulo">Novo imóvel</h2><button class="btn" type="button" id="voltar">← Voltar à lista</button></div>
-    <form class="caixa" id="form">
-      <fieldset><legend>Informações principais</legend><div class="grade">
-        <label class="g4">Título do anúncio *<input name="titulo" required maxlength="140" placeholder="Ex.: Apartamento 3 quartos com varanda no Jóquei"></label>
-        <label>Tipo *<select name="tipo"><option>Apartamento</option><option>Casa</option><option>Terreno</option><option>Lote</option><option>Sala comercial</option></select></label>
-        <label>Finalidade<select name="finalidade"><option value="venda">Venda</option><option value="aluguel">Aluguel (não aparece no site)</option></select></label>
-        <label>Situação<select name="status"><option value="disponivel">Disponível</option><option value="reservado">Reservado</option><option value="vendido">Vendido (sai do site)</option></select></label>
-        <label>Preço (R$) *<input name="preco" required inputmode="decimal" placeholder="690.000"></label>
-        <label>Bairro *<input name="bairro" required list="bairros"></label>
-        <label>Condomínio / edifício<input name="condominio"></label>
-        <label class="g2">Endereço (uso interno, não aparece)<input name="endereco"></label>
-      </div></fieldset>
-      <fieldset><legend>Características</legend><div class="grade">
-        <label>Área (m²)<input name="area" inputmode="decimal"></label>
-        <label>Quartos<input name="quartos" type="number" min="0" value="0"></label>
-        <label>Suítes<input name="suites" type="number" min="0" value="0"></label>
-        <label>Banheiros<input name="banheiros" type="number" min="0" value="0"></label>
-        <label>Vagas<input name="vagas" type="number" min="0" value="0"></label>
-        <label>Condomínio (R$/mês)<input name="valor_condominio" inputmode="decimal"></label>
-        <label>IPTU (R$/ano)<input name="iptu" inputmode="decimal"></label>
-        <label class="g4">Descrição<textarea name="descricao" placeholder="Descreva o imóvel como você falaria para um cliente."></textarea></label>
-        <label class="g4">Itens do imóvel (um por linha)<textarea name="caracteristicas" placeholder="Piscina&#10;Varanda gourmet&#10;Portaria 24h"></textarea></label>
-      </div></fieldset>
-      <fieldset><legend>Fotos</legend>
-        <label class="envio" for="arquivos"><b>Toque para escolher as fotos</b><br>Do celular ou do computador. Elas são reduzidas automaticamente antes de enviar. A primeira é a capa.
-          <input type="file" id="arquivos" accept="image/*" multiple></label>
-        <div class="msg" id="fotoMsg"></div>
-        <div class="fotos" id="fotos"></div>
-      </fieldset>
-      <fieldset><legend>Exibição</legend><div class="checks">
-        <label><input type="checkbox" name="publicado" checked> Publicado no site</label>
-        <label><input type="checkbox" name="destaque"> Destaque na página inicial</label>
-      </div></fieldset>
-      <div class="msg" id="fMsg"></div>
-      <div class="rodape-form"><button class="btn perigo" type="button" id="excluir" hidden>Excluir imóvel</button><button class="btn esc" type="submit" id="salvar">Salvar imóvel</button></div>
-    </form>
-    <datalist id="bairros"></datalist>
-  </section>
+<style>
+.form-l{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:1000px){.form-l{grid-template-columns:1fr}}
+.bloco{background:var(--card);border-radius:18px;padding:20px;box-shadow:var(--sombra);margin-bottom:20px}
+.bloco h2{font-size:17px;margin-bottom:4px}.bloco .dica{color:var(--mute);font-size:13px;margin:0 0 16px}
+.campos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.g2{grid-column:span 2}.g4{grid-column:1/-1}
+@media(max-width:640px){.campos{grid-template-columns:1fr 1fr}.g2{grid-column:1/-1}}
+.preco-in{position:relative}.preco-in span{position:absolute;left:14px;top:13px;color:var(--mute);font-weight:700}.preco-in input{padding-left:40px;font-size:18px;font-weight:800}
+.envio{border:2px dashed #D6D2C3;border-radius:16px;padding:26px 16px;text-align:center;color:var(--mute);cursor:pointer;display:grid;gap:6px;justify-items:center;background:#FBFAF7}
+.envio:hover{border-color:var(--ouro);background:#FFFCF2}.envio b{color:var(--ink);font-size:15px}.envio .ico{width:32px;height:32px;color:var(--ouro2)}
+.envio input{display:none}
+.fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.foto{position:relative;border-radius:12px;overflow:hidden;background:#E7E4D8}
+.foto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.foto .tagc{position:absolute;top:8px;left:8px;background:var(--ouro);color:#1B1F15;font-size:11px;font-weight:800;padding:2px 9px;border-radius:999px}
+.foto .ctl{position:absolute;left:6px;right:6px;bottom:6px;display:flex;gap:4px;justify-content:space-between}
+.foto .ctl button{min-width:34px;min-height:32px;border-radius:8px;border:0;background:rgba(255,255,255,.95);cursor:pointer;font-weight:800;font-size:12px;padding:0 8px}
+.foto .ctl .x{color:var(--erro)}
+.chave{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+.chave:first-of-type{border-top:0}.chave b{display:block;color:var(--ink);font-size:15px}.chave small{color:var(--mute);font-weight:500;font-size:13px}
+.chave input{appearance:none;width:48px;height:28px;min-height:0;border-radius:999px;background:#D6D2C3;border:0;position:relative;cursor:pointer;padding:0;flex:none}
+.chave input::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.chave input:checked{background:var(--ok)}.chave input:checked::after{left:23px}
+.barra-salvar{position:sticky;bottom:0;z-index:5;background:rgba(243,242,236,.95);backdrop-filter:blur(6px);padding:12px 0;display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line)}
+.barra-salvar .btn.esc{min-width:180px}
+</style>
+    <section id="abaForm" hidden>
+      <div class="cab"><div><button class="btn peq" type="button" id="voltar" style="margin-bottom:10px"><svg class="ico"><use href="#i-voltar"/></svg>Voltar</button><h1 id="fTitulo">Novo imóvel</h1></div></div>
+      <form id="form" novalidate>
+        <div class="form-l">
+          <div>
+            <div class="bloco"><h2>Anúncio</h2><p class="dica">O título aparece em destaque no site. Seja específico: tipo, quartos e bairro.</p>
+              <div class="campos">
+                <label class="g4">Título *<input name="titulo" required maxlength="140" placeholder="Apartamento 3 quartos com varanda no Jóquei"></label>
+                <label class="g2">Tipo<select name="tipo"><option>Apartamento</option><option>Casa</option><option>Terreno</option><option>Lote</option><option>Sala comercial</option></select></label>
+                <label class="g2">Preço de venda *<div class="preco-in"><span>R$</span><input name="preco" required inputmode="decimal" placeholder="690.000"></div></label>
+                <label class="g2">Bairro *<input name="bairro" required list="bairros" placeholder="Comece a digitar"></label>
+                <label class="g2">Condomínio / edifício<input name="condominio" placeholder="Opcional"></label>
+                <label class="g4">Endereço completo <span style="font-weight:500">(só para você, não aparece no site)</span><input name="endereco"></label>
+              </div></div>
+            <div class="bloco"><h2>Medidas e cômodos</h2><p class="dica">Para terrenos e lotes, preencha só a área.</p>
+              <div class="campos">
+                <label>Área (m²)<input name="area" inputmode="decimal"></label>
+                <label>Quartos<input name="quartos" type="number" min="0" value="0"></label>
+                <label>Suítes<input name="suites" type="number" min="0" value="0"></label>
+                <label>Banheiros<input name="banheiros" type="number" min="0" value="0"></label>
+                <label>Vagas<input name="vagas" type="number" min="0" value="0"></label>
+                <label>Condomínio R$/mês<input name="valor_condominio" inputmode="decimal"></label>
+                <label class="g2">IPTU R$/ano<input name="iptu" inputmode="decimal"></label>
+              </div></div>
+            <div class="bloco"><h2>Descrição</h2><p class="dica">Escreva como você apresentaria o imóvel para um cliente.</p>
+              <div class="campos">
+                <label class="g4">Texto do anúncio<textarea name="descricao" placeholder="Apartamento nascente, em andar alto, com sala integrada à varanda gourmet…"></textarea></label>
+                <label class="g4">Itens do imóvel <span style="font-weight:500">(um por linha)</span><textarea name="caracteristicas" placeholder="Piscina&#10;Varanda gourmet&#10;Portaria 24h"></textarea></label>
+              </div></div>
+          </div>
+          <div>
+            <div class="bloco"><h2>Fotos</h2><p class="dica">A primeira é a capa. Use as setas para mudar a ordem.</p>
+              <label class="envio" for="arquivos"><svg class="ico"><use href="#i-foto"/></svg><b>Adicionar fotos</b>Da galeria do celular ou do computador<input type="file" id="arquivos" accept="image/*" multiple></label>
+              <div class="msg" id="fotoMsg" style="margin:12px 0 0"></div>
+              <div class="fotos" id="fotos"></div>
+            </div>
+            <div class="bloco"><h2>Situação e exibição</h2>
+              <label style="margin:10px 0 6px">Situação<select name="status"><option value="disponivel">Disponível</option><option value="reservado">Reservado</option><option value="vendido">Vendido (sai do site)</option></select></label>
+              <label style="margin-bottom:10px">Finalidade<select name="finalidade"><option value="venda">Venda</option><option value="aluguel">Aluguel (não aparece no site)</option></select></label>
+              <label class="chave"><span><b>Publicado no site</b><small>Desligue para esconder sem apagar</small></span><input type="checkbox" name="publicado" checked></label>
+              <label class="chave"><span><b>Destaque</b><small>Aparece primeiro na página inicial</small></span><input type="checkbox" name="destaque"></label>
+            </div>
+          </div>
+        </div>
+        <div class="msg" id="fMsg"></div>
+        <div class="barra-salvar"><button class="btn perigo" type="button" id="excluir" hidden>Excluir</button><button class="btn" type="button" id="cancelar">Cancelar</button><button class="btn esc" type="submit" id="salvar">Salvar imóvel</button></div>
+      </form>
+      <datalist id="bairros"></datalist>
+    </section>
 
-  <section id="abaLeads" hidden>
-    <div class="barra"><h2>Contatos recebidos pelo site</h2><label class="checks" style="display:flex"><input type="checkbox" id="soPendentes" checked> Só não atendidos</label></div>
-    <div class="lista" id="leads"></div>
-  </section>
-</main>
+<style>
+.leads{display:grid;gap:12px}
+.lead{background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--sombra);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start}
+.lead.feito{opacity:.55}
+.lead .nome{font-weight:800;font-size:16px}.lead .orig{font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;background:#F1EEDF;color:var(--ouro2);margin-left:6px}
+.lead time{font-size:13px;color:var(--mute);text-align:right}
+.lead pre{grid-column:1/-1;white-space:pre-wrap;font:inherit;margin:4px 0;color:var(--mute);font-size:14px;background:#FAF9F5;border-radius:10px;padding:10px 12px}
+.lead .acoes{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.btn.zap{background:#25D366;border-color:#25D366;color:#0B2A15}
+</style>
+    <section id="abaLeads" hidden>
+      <div class="cab"><div><h1>Contatos</h1><p>Pedidos enviados pelos formulários do site.</p></div>
+        <select id="soPendentes" aria-label="Filtrar contatos" style="width:auto;background:#fff"><option value="1">Só a responder</option><option value="">Todos</option></select></div>
+      <div class="leads" id="leads"></div>
+    </section>
+  </main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
@@ -151,8 +248,10 @@ const brl = v => (+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'
 const num = v => { if (v === '' || v == null) return null; const n = parseFloat(String(v).replace(/\./g,'').replace(',','.')); return isNaN(n) ? null : n; };
 const slugify = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,80);
 const msg = (el, t, tipo='ok') => { el.textContent = t; el.className = `msg ${tipo} on`; };
+const ic = n => `<svg class="ico"><use href="#i-${n}"/></svg>`;
 const CFG = window.MONTESE_CONFIG || {};
-const BAIRROS = ['Jóquei','Fátima','São Cristóvão','Horto Florestal','Noivos','Ilhotas','Cabral','Morros','Uruguai','Gurupi','Santa Isabel','Vale do Gavião','Cristo Rei','Centro','Aeroporto','Planalto','Piçarra','Morada do Sol','Ininga','Campestre'];
+const BAIRROS = ['Jóquei','Fátima','São Cristóvão','Horto Florestal','Noivos','Ilhotas','Cabral','Morros','Uruguai','Gurupi','Santa Isabel','Vale do Gavião','Cristo Rei','Centro','Aeroporto','Planalto','Piçarra','Morada do Sol','Ininga','Campestre','Recanto das Palmeiras','Satélite','Dirceu','Mocambinho','Pedra Mole','Primavera','Monte Castelo'];
+const erroAmigavel = e => /permission denied/i.test(e?.message||'') ? 'Sem permissão no banco. Rode o arquivo supabase-permissoes.sql no Supabase.' : (e?.message || 'Erro desconhecido');
 
 if (!CFG.SUPABASE_URL || !CFG.SUPABASE_ANON_KEY || !window.supabase) {
   document.body.innerHTML = '<p style="padding:40px;font:16px sans-serif">Painel sem configuração: preencha SUPABASE_URL e SUPABASE_ANON_KEY no arquivo config.js.</p>'; return;
@@ -161,57 +260,61 @@ const sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY)
 const fotoUrl = p => /^https?:/.test(p) ? p : sb.storage.from('imoveis').getPublicUrl(p).data.publicUrl;
 $('bairros').innerHTML = BAIRROS.map(b => `<option value="${esc(b)}">`).join('');
 
-let imoveis = [], atual = null, fotos = [];
+let imoveis = [], atual = null, fotos = [], removidas = [], leads = [];
 
 // ---------- Login ----------
 const mostra = async () => {
   const { data: { session } } = await sb.auth.getSession();
   $('login').hidden = !!session; $('app').hidden = !session;
-  if (session) { await carregar(); await carregarLeads(); }
+  if (session) { $('quem').textContent = session.user.email; aba('imoveis'); await Promise.all([carregar(), carregarLeads()]); }
 };
 $('formLogin').addEventListener('submit', async e => {
-  e.preventDefault(); $('bEntrar').disabled = true;
+  e.preventDefault(); $('bEntrar').disabled = true; $('bEntrar').textContent = 'Entrando…';
   const { error } = await sb.auth.signInWithPassword({ email: $('lEmail').value.trim(), password: $('lSenha').value });
-  $('bEntrar').disabled = false;
+  $('bEntrar').disabled = false; $('bEntrar').textContent = 'Entrar';
   if (error) return msg($('lErro'), 'E-mail ou senha incorretos.', 'erro');
-  $('lSenha').value = ''; mostra();
+  $('lSenha').value = ''; $('lErro').className = 'msg erro'; mostra();
 });
 $('sair').onclick = async () => { await sb.auth.signOut(); mostra(); };
 
 // ---------- Abas ----------
 const aba = nome => {
-  document.querySelectorAll('.abas button').forEach(b => b.setAttribute('aria-pressed', b.dataset.aba === nome));
+  document.querySelectorAll('.nav[data-aba]').forEach(b => b.setAttribute('aria-pressed', b.dataset.aba === nome || (nome === 'form' && b.dataset.aba === 'imoveis')));
   $('abaImoveis').hidden = nome !== 'imoveis'; $('abaLeads').hidden = nome !== 'leads'; $('abaForm').hidden = nome !== 'form';
-  $('aviso').className = 'msg'; scrollTo(0,0);
+  scrollTo(0,0);
 };
-document.querySelector('.abas').addEventListener('click', e => { const b = e.target.closest('button'); if (b) aba(b.dataset.aba); });
+document.querySelectorAll('.nav[data-aba]').forEach(b => b.onclick = () => { $('aviso').className = 'msg'; aba(b.dataset.aba); });
 
 // ---------- Lista de imóveis ----------
 const carregar = async () => {
   const { data, error } = await sb.from('imoveis').select('*').order('criado_em', { ascending: false });
-  if (error) return msg($('aviso'), 'Não foi possível carregar os imóveis: ' + error.message, 'erro');
+  if (error) { imoveis = []; listar(); return msg($('aviso'), 'Não foi possível carregar os imóveis. ' + erroAmigavel(error), 'erro'); }
   imoveis = data; listar();
 };
+const ST = {disponivel:['disp','Disponível'], reservado:['res','Reservado'], vendido:['vend','Vendido']};
 const listar = () => {
-  const t = $('busca').value.trim().toLowerCase();
-  const r = imoveis.filter(i => !t || `${i.titulo} ${i.bairro} ${i.ref}`.toLowerCase().includes(t));
-  $('nImoveis').textContent = imoveis.length;
-  const st = {disponivel:['disp','Disponível'], reservado:['res','Reservado'], vendido:['vend','Vendido']};
-  $('lista').innerHTML = r.length ? r.map(i => `<div class="item">
-    ${i.fotos?.[0] ? `<img src="${esc(fotoUrl(i.fotos[0]))}" alt="">` : '<div class="semfoto">Sem foto</div>'}
-    <div><h3>${esc(i.titulo)}</h3><div class="meta">${esc(i.ref)} · ${esc(i.tipo)} · ${esc(i.bairro)} · <b>${brl(i.preco)}</b> · ${(i.fotos||[]).length} foto(s)</div>
-      <div class="selos"><span class="selo ${st[i.status][0]}">${st[i.status][1]}</span>${i.destaque?'<span class="selo dest">Destaque</span>':''}${!i.publicado?'<span class="selo">Oculto</span>':''}${i.finalidade==='aluguel'?'<span class="selo">Aluguel</span>':''}</div></div>
-    <div class="acoes"><button class="btn peq" type="button" data-edita="${i.id}">Editar</button>
-      ${i.status!=='vendido'?`<button class="btn peq" type="button" data-vendido="${i.id}">Marcar vendido</button>`:''}</div></div>`).join('')
-    : `<div class="vazio">${imoveis.length ? 'Nenhum imóvel encontrado nessa busca.' : 'Nenhum imóvel cadastrado ainda. Toque em “Cadastrar imóvel” para começar.'}</div>`;
+  const t = $('busca').value.trim().toLowerCase(), s = $('fStatus').value;
+  const r = imoveis.filter(i => (!t || `${i.titulo} ${i.bairro} ${i.ref}`.toLowerCase().includes(t)) && (!s || i.status === s));
+  $('sTotal').textContent = imoveis.length;
+  $('sDisp').textContent = imoveis.filter(i => i.publicado && i.status !== 'vendido' && i.finalidade === 'venda').length;
+  $('sDest').textContent = imoveis.filter(i => i.destaque && i.status !== 'vendido').length;
+  $('lista').innerHTML = r.length ? r.map(i => `<article class="im">
+    <button class="capa" type="button" data-edita="${i.id}" aria-label="Editar ${esc(i.titulo)}">${i.fotos?.[0] ? `<img src="${esc(fotoUrl(i.fotos[0]))}" alt="" loading="lazy">` : `<div>${ic('foto')}Sem foto</div>`}
+      <span class="selos"><span class="selo ${ST[i.status][0]}">${ST[i.status][1]}</span>${i.destaque?'<span class="selo dest">Destaque</span>':''}${!i.publicado?'<span class="selo ocu">Oculto</span>':''}${i.finalidade==='aluguel'?'<span class="selo">Aluguel</span>':''}</span>
+      <span class="nfotos">${(i.fotos||[]).length} foto(s)</span></button>
+    <div class="inf"><span class="ref">${esc(i.ref)} · ${esc(i.tipo.toUpperCase())}</span><h3>${esc(i.titulo)}</h3>
+      <span class="loc">${ic('pin')}${esc(i.bairro)}, Teresina</span><span class="preco">${brl(i.preco)}</span></div>
+    <div class="acoes"><button class="btn peq esc" type="button" data-edita="${i.id}">Editar</button>${i.status!=='vendido'?`<button class="btn peq" type="button" data-vendido="${i.id}">Vendido</button>`:''}</div></article>`).join('')
+    : `<div class="vazio">${imoveis.length ? 'Nenhum imóvel encontrado com esse filtro.' : `<b style="color:var(--ink);font-size:17px">Nenhum imóvel cadastrado ainda</b><br>Comece pelo primeiro: título, preço, bairro e fotos.<br><button class="btn ouro" type="button" id="novo2">${ic('mais')}Cadastrar o primeiro imóvel</button>`}</div>`;
+  $('novo2') && ($('novo2').onclick = () => abrir());
 };
-$('busca').addEventListener('input', listar);
+$('busca').addEventListener('input', listar); $('fStatus').addEventListener('change', listar);
 $('lista').addEventListener('click', async e => {
   const ed = e.target.closest('[data-edita]'), vd = e.target.closest('[data-vendido]');
   if (ed) abrir(imoveis.find(i => i.id === ed.dataset.edita));
   if (vd && confirm('Marcar este imóvel como vendido? Ele sai do site, mas continua aqui no painel.')) {
     const { error } = await sb.from('imoveis').update({ status: 'vendido' }).eq('id', vd.dataset.vendido);
-    if (error) return msg($('aviso'), error.message, 'erro');
+    if (error) return msg($('aviso'), erroAmigavel(error), 'erro');
     msg($('aviso'), 'Imóvel marcado como vendido.'); carregar();
   }
 });
@@ -219,9 +322,9 @@ $('lista').addEventListener('click', async e => {
 // ---------- Formulário ----------
 const F = $('form');
 const abrir = (i = null) => {
-  atual = i; F.reset(); fotos = i ? [...(i.fotos||[])] : [];
+  atual = i; F.reset(); fotos = i ? [...(i.fotos||[])] : []; removidas = [];
   $('fTitulo').textContent = i ? `Editar ${i.ref}` : 'Novo imóvel'; $('excluir').hidden = !i;
-  $('fMsg').className = 'msg'; $('fotoMsg').className = 'msg';
+  $('fMsg').className = 'msg'; $('fotoMsg').className = 'msg'; $('aviso').className = 'msg';
   if (i) {
     ['titulo','tipo','finalidade','status','bairro','condominio','endereco','descricao'].forEach(k => F[k].value = i[k] ?? '');
     ['area','quartos','suites','banheiros','vagas'].forEach(k => F[k].value = i[k] ?? '');
@@ -232,21 +335,21 @@ const abrir = (i = null) => {
   desenhaFotos(); aba('form');
 };
 $('novo').onclick = () => abrir();
-$('voltar').onclick = () => aba('imoveis');
+$('voltar').onclick = $('cancelar').onclick = () => aba('imoveis');
 
 const desenhaFotos = () => {
-  $('fotos').innerHTML = fotos.map((p, k) => `<div class="foto"><img src="${esc(fotoUrl(p))}" alt="Foto ${k+1}">${k===0?'<span class="capa">Capa</span>':''}
-    <div class="ctl"><button type="button" data-f="esq" data-k="${k}" aria-label="Mover para a esquerda">←</button><button type="button" data-f="capa" data-k="${k}">Capa</button><button type="button" data-f="dir" data-k="${k}" aria-label="Mover para a direita">→</button><button type="button" data-f="del" data-k="${k}" aria-label="Remover foto" style="color:var(--erro)">✕</button></div></div>`).join('');
+  $('fotos').innerHTML = fotos.map((p, k) => `<div class="foto"><img src="${esc(fotoUrl(p))}" alt="Foto ${k+1}">${k===0?'<span class="tagc">Capa</span>':''}
+    <div class="ctl"><span style="display:flex;gap:4px"><button type="button" data-f="esq" data-k="${k}" aria-label="Mover para trás">←</button><button type="button" data-f="dir" data-k="${k}" aria-label="Mover para frente">→</button></span>
+    <span style="display:flex;gap:4px">${k?`<button type="button" data-f="capa" data-k="${k}">Capa</button>`:''}<button type="button" class="x" data-f="del" data-k="${k}" aria-label="Remover foto">✕</button></span></div></div>`).join('');
 };
 $('fotos').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k;
   if (b.dataset.f === 'esq' && k > 0) [fotos[k-1], fotos[k]] = [fotos[k], fotos[k-1]];
   if (b.dataset.f === 'dir' && k < fotos.length-1) [fotos[k+1], fotos[k]] = [fotos[k], fotos[k+1]];
   if (b.dataset.f === 'capa') fotos.unshift(...fotos.splice(k,1));
-  if (b.dataset.f === 'del') { const p = fotos.splice(k,1)[0]; removidas.push(p); }
+  if (b.dataset.f === 'del') removidas.push(fotos.splice(k,1)[0]);
   desenhaFotos();
 });
-let removidas = [];
 
 // Reduz a foto no próprio aparelho (máx. 1800px, JPEG) antes de enviar
 const reduz = file => new Promise((ok, falha) => {
@@ -269,13 +372,13 @@ $('arquivos').addEventListener('change', async e => {
       const { error } = await sb.storage.from('imoveis').upload(caminho, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
       if (error) throw error;
       fotos.push(caminho); desenhaFotos();
-    } catch (err) { msg($('fotoMsg'), `Erro na foto ${n+1}: ${err.message}`, 'erro'); return; }
+    } catch (err) { msg($('fotoMsg'), `Erro na foto ${n+1}: ${erroAmigavel(err)}`, 'erro'); return; }
   }
-  msg($('fotoMsg'), `${arqs.length} foto(s) enviada(s). Lembre de salvar o imóvel.`);
+  msg($('fotoMsg'), `${arqs.length} foto(s) adicionada(s). Lembre de salvar o imóvel.`);
 });
 
 F.addEventListener('submit', async e => {
-  e.preventDefault(); $('salvar').disabled = true;
+  e.preventDefault();
   const d = {
     titulo: F.titulo.value.trim(), tipo: F.tipo.value, finalidade: F.finalidade.value, status: F.status.value,
     bairro: F.bairro.value.trim(), condominio: F.condominio.value.trim() || null, endereco: F.endereco.value.trim() || null,
@@ -284,41 +387,41 @@ F.addEventListener('submit', async e => {
     descricao: F.descricao.value.trim(), caracteristicas: F.caracteristicas.value.split('\n').map(s => s.trim()).filter(Boolean),
     fotos, publicado: F.publicado.checked, destaque: F.destaque.checked
   };
-  if (d.preco == null) { $('salvar').disabled = false; return msg($('fMsg'), 'Informe o preço.', 'erro'); }
-  if (!atual) d.slug = `${slugify(d.titulo)}-${slugify(d.bairro)}-${Date.now().toString(36)}`;
-  const q = atual ? sb.from('imoveis').update(d).eq('id', atual.id).select().single() : sb.from('imoveis').insert(d).select().single();
-  const { data, error } = await q;
-  $('salvar').disabled = false;
-  if (error) return msg($('fMsg'), 'Não foi possível salvar: ' + error.message, 'erro');
+  const falta = [!d.titulo && 'título', d.preco == null && 'preço', !d.bairro && 'bairro'].filter(Boolean);
+  if (falta.length) return msg($('fMsg'), 'Preencha: ' + falta.join(', ') + '.', 'erro');
+  if (!atual) d.slug = `${slugify(d.titulo)}-${Date.now().toString(36)}`;
+  $('salvar').disabled = true; $('salvar').textContent = 'Salvando…';
+  const { data, error } = atual ? await sb.from('imoveis').update(d).eq('id', atual.id).select().single() : await sb.from('imoveis').insert(d).select().single();
+  $('salvar').disabled = false; $('salvar').textContent = 'Salvar imóvel';
+  if (error) return msg($('fMsg'), 'Não foi possível salvar. ' + erroAmigavel(error), 'erro');
   if (removidas.length) { await sb.storage.from('imoveis').remove(removidas); removidas = []; }
   msg($('aviso'), `Imóvel ${data.ref} salvo com sucesso.`); await carregar(); aba('imoveis');
 });
 
 $('excluir').onclick = async () => {
-  if (!atual || !confirm(`Excluir definitivamente o imóvel ${atual.ref}? As fotos também serão apagadas. Para só tirar do site, use “Marcar vendido” ou desmarque “Publicado”.`)) return;
+  if (!atual || !confirm(`Excluir definitivamente o imóvel ${atual.ref}? As fotos também serão apagadas.\n\nPara só tirar do site, use “Vendido” ou desligue “Publicado”.`)) return;
   const { error } = await sb.from('imoveis').delete().eq('id', atual.id);
-  if (error) return msg($('fMsg'), error.message, 'erro');
+  if (error) return msg($('fMsg'), erroAmigavel(error), 'erro');
   if (atual.fotos?.length) await sb.storage.from('imoveis').remove(atual.fotos);
   msg($('aviso'), 'Imóvel excluído.'); await carregar(); aba('imoveis');
 };
 
 // ---------- Contatos ----------
-let leads = [];
 const carregarLeads = async () => {
   const { data, error } = await sb.from('leads').select('*').order('criado_em', { ascending: false }).limit(300);
-  if (error) return; leads = data; listarLeads();
+  leads = error ? [] : data; listarLeads();
 };
 const listarLeads = () => {
-  const pend = leads.filter(l => !l.atendido).length; $('nLeads').textContent = pend ? `(${pend})` : '';
-  const r = $('soPendentes').checked ? leads.filter(l => !l.atendido) : leads;
+  const pend = leads.filter(l => !l.atendido).length; $('nLeads').textContent = pend || ''; $('sLeads').textContent = pend;
+  const r = $('soPendentes').value ? leads.filter(l => !l.atendido) : leads;
   const nomes = {contato:'Procura imóvel', anunciar:'Quer anunciar', interesse:'Interesse em imóvel'};
   $('leads').innerHTML = r.length ? r.map(l => { const tel = l.telefone.replace(/\D/g,''); const wa = `https://wa.me/${tel.length <= 11 ? '55'+tel : tel}`;
-    return `<div class="lead ${l.atendido?'feito':''}"><div class="top"><div><b>${esc(l.nome)}</b> · <span class="selo">${nomes[l.origem]||l.origem}</span>${l.imovel_ref?` · ${esc(l.imovel_ref)}`:''}</div>
-    <span class="meta" style="font-size:13px;color:var(--mute)">${new Date(l.criado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</span></div>
+    return `<article class="lead ${l.atendido?'feito':''}"><div><span class="nome">${esc(l.nome)}</span><span class="orig">${nomes[l.origem]||esc(l.origem)}</span>${l.imovel_ref?` · ${esc(l.imovel_ref)}`:''}</div>
+    <time>${new Date(l.criado_em).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})}</time>
     <pre>${esc(l.mensagem||'')}</pre>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn peq esc" href="${wa}" target="_blank" rel="noopener">WhatsApp ${esc(l.telefone)}</a>
-    <button class="btn peq" type="button" data-lead="${l.id}" data-v="${!l.atendido}">${l.atendido?'Marcar como pendente':'Marcar como atendido'}</button></div></div>`; }).join('')
-    : '<div class="vazio">Nenhum contato pendente.</div>';
+    <div class="acoes"><a class="btn peq zap" href="${wa}" target="_blank" rel="noopener">${ic('zap')}Responder · ${esc(l.telefone)}</a>
+    <button class="btn peq" type="button" data-lead="${l.id}" data-v="${!l.atendido}">${l.atendido?'Voltar para a responder':'Marcar como respondido'}</button></div></article>`; }).join('')
+    : '<div class="vazio">Nenhum contato a responder. Os pedidos enviados pelo site aparecem aqui.</div>';
 };
 $('soPendentes').addEventListener('change', listarLeads);
 $('leads').addEventListener('click', async e => {
@@ -326,7 +429,7 @@ $('leads').addEventListener('click', async e => {
   await sb.from('leads').update({ atendido: b.dataset.v === 'true' }).eq('id', b.dataset.lead); carregarLeads();
 });
 
-sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT') { $('login').hidden = false; $('app').hidden = true; } });
+sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { $('login').hidden = false; $('app').hidden = true; } });
 mostra();
 })();
 </script>
