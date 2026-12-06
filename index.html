@@ -123,6 +123,12 @@ h2{font-size:clamp(26px,3.2vw,34px)}a{color:inherit}
 .linha2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:12px;font-weight:800;color:var(--mute)}
 .linha2 button{min-width:44px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px 'Nunito Sans',sans-serif;cursor:pointer;padding:0 12px}
 .linha2 button[aria-pressed=true]{background:var(--esc);color:#fff;border-color:var(--esc)}
+@media(max-width:700px){
+.hero{padding-top:28px}
+.hero video,.hero .fundo{height:min(72vh,560px);bottom:auto}
+.hero .fundo{background-image:url(teresina-poster-mobile.jpg)}
+.hero::after{background:linear-gradient(180deg,rgba(20,23,14,.45) 0%,rgba(20,23,14,.35) 30%,rgba(20,23,14,.8) min(60vh,460px),var(--esc) min(72vh,560px))}
+.trilha{display:none}.hero h1{margin-top:min(26vh,200px)}.hero p{font-size:16px}}
 @media(max-width:760px){.campos{grid-template-columns:1fr 1fr}.campos label{border-bottom:1px solid var(--line)}.campos .btn{grid-column:1/-1}.abas{grid-template-columns:1fr 1fr;border-radius:16px}}
 </style>
 <section class="hero" id="inicio">
@@ -426,7 +432,7 @@ const salvaFavs = () => { try { localStorage.setItem('montese-favs', JSON.string
 // Links de WhatsApp e vídeo
 document.querySelectorAll('.zapLink').forEach(a => a.href = zap('Olá! Vim pelo site da Montese Imóveis e gostaria de falar sobre um imóvel.'));
 document.querySelectorAll('.zapTxt').forEach(e => e.textContent = ZAP_TXT);
-if (VIDEO_HERO) { const v = $('heroVideo'); v.src = VIDEO_HERO; v.play().catch(()=>{}); }
+if (VIDEO_HERO) { const v = $('heroVideo'); if (innerWidth < 700) v.poster = 'teresina-poster-mobile.jpg'; v.src = VIDEO_HERO; v.play().catch(()=>{}); }
 
 const fotoBox = (i, n) => i.fotos[n] ? `<img src="${esc(i.fotos[n])}" alt="${esc(i.titulo)} — foto ${n+1}" loading="lazy">` : `<div>${ic('foto')}Foto ${n+1} do imóvel</div>`;
 const nums = i => i.quartos
