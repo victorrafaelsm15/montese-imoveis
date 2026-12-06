@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Montese Imóveis</title>
+<meta name="description" content="Casas, apartamentos, terrenos e lotes à venda em Teresina - PI. Montese Imóveis, CRECI-PI 0679.">
+<link rel="icon" href="icone-ouro.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+/* VOICE: imobiliária digital confiável, direta, de alto padrão — no molde do site de referência (Triunfo).
+   IDEA: vitrine de imóveis: hero escuro com vídeo aéreo de Teresina, card de busca branco, vitrine de cards.
+   PICTURE: vídeo aéreo do Flow no topo (com fundo de prédios em tom oliva até o vídeo chegar).
+   COLOUR and TYPE: oliva-escuro #262B1E/#3E4533 no lugar do azul-marinho, dourado #D9B44A no lugar do amarelo; Nunito Sans.
+   LAYOUT: barra superior, cabeçalho branco, hero + busca, chips, destaques, faixa escura, texto SEO, anunciar, rodapé. */
+:root{color-scheme:light dark;
+--esc:#262B1E;--oliva:#3E4533;--ouro:#D9B44A;--ouro2:#9C7A22;--zap:#25D366;
+--bg:light-dark(#F7F6F1,#16190F);--card:light-dark(#FFFFFF,#22261A);--ink:light-dark(#1B1F15,#EEECE0);
+--mute:light-dark(#6B705F,#AEB09C);--line:light-dark(#E6E3D8,#363B2B);--foto:light-dark(#E9E6DA,#2C3122);--chip:light-dark(#FFFFFF,#2A2F21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-weight:800}
+h2{font-size:clamp(26px,3.2vw,34px)}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:max(4vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1px solid transparent;font:700 15px 'Nunito Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn-ouro{background:var(--ouro);color:#1B1F15}.btn-ouro:hover{background:#E6C565}
+.btn-esc{background:var(--esc);color:#fff}.btn-zap{background:var(--zap);color:#0B2A15}
+.btn-linha{border-color:currentColor;background:transparent;color:inherit}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.olho{font-size:13px;font-weight:800;letter-spacing:.02em;color:var(--ouro2);margin-bottom:6px}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.nota{font-size:13px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){#heroVideo{display:none}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+ <symbol id="i-cama" viewBox="0 0 24 24"><path d="M3 18V7M3 13h18v5M21 18v-3a3 3 0 0 0-3-3h-7v1"/><circle cx="7" cy="10.5" r="1.8"/></symbol>
+ <symbol id="i-banho" viewBox="0 0 24 24"><path d="M4 12h16v2a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-2zM6 12V6a2 2 0 0 1 4 0M7 19l-1 2M17 19l1 2"/></symbol>
+ <symbol id="i-carro" viewBox="0 0 24 24"><path d="M5 16h14v-4l-2-5H7l-2 5v4zM5 16v2M19 16v2M5 12h14"/><circle cx="8" cy="14" r=".6"/><circle cx="16" cy="14" r=".6"/></symbol>
+ <symbol id="i-area" viewBox="0 0 24 24"><path d="M4 4h6M4 4v6M20 20h-6M20 20v-6M4 4l16 16"/></symbol>
+ <symbol id="i-cor" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a4.8 4.8 0 0 1 9-3 4.8 4.8 0 0 1 9 3c-2 4.6-9 9-9 9z"/></symbol>
+ <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+ <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v9H4z"/><path d="M10 20v-5h4v5"/></symbol>
+ <symbol id="i-predio" viewBox="0 0 24 24"><path d="M6 21V4h9v17M15 9h4v12M3 21h18M9 8h3M9 12h3M9 16h3"/></symbol>
+ <symbol id="i-lote" viewBox="0 0 24 24"><path d="M3 18l6-12 6 12zM13 18l4-7 4 7M3 21h18"/></symbol>
+ <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></symbol>
+ <symbol id="i-chave" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></symbol>
+ <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 1c-1.2-.5-2.5-1.8-3-3l1-1-1-2z"/></symbol>
+ <symbol id="i-insta" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17" cy="7" r=".5"/></symbol>
+</svg>
+
+<style>
+.faixa{background:var(--esc);color:#D8D6C6;font-size:14px}
+.faixa .wrap{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:38px;flex-wrap:wrap}
+.faixa span,.faixa a{display:inline-flex;gap:6px;align-items:center;text-decoration:none}
+.faixa .ico{width:16px;height:16px;color:var(--ouro)}
+.faixa .dir{display:flex;gap:16px;align-items:center}.faixa .dir a:last-child{color:var(--ouro);font-weight:700}
+.topo{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none}
+.marca img{width:46px;height:auto}
+.marca b{display:block;font:600 24px/1 'EB Garamond',serif;letter-spacing:.06em;color:var(--oliva)}
+:root[data-theme=dark] .marca b{color:#E9E3C4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .marca b{color:#E9E3C4}}
+.marca small{display:block;font-size:10px;letter-spacing:.55em;color:var(--ouro2);margin-top:4px;font-weight:700}
+.menu{display:flex;align-items:center;gap:4px}
+.menu>a,.sub>button{padding:10px 12px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none;background:none;border:0;color:inherit;font-family:inherit;cursor:pointer}
+.menu>a:hover,.sub>button:hover{color:var(--ouro2)}
+.sub{position:relative}.sub>button::after{content:' ▾';font-size:11px}
+.sub div{display:none;position:absolute;top:100%;left:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;min-width:210px;box-shadow:0 18px 40px -20px rgba(0,0,0,.35)}
+.sub:hover div,.sub:focus-within div{display:grid}
+.sub div a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:600}.sub div a:hover{background:var(--bg)}
+.menu .btn{margin-left:10px;min-height:44px;background:var(--ouro);color:#1B1F15;padding:0 20px;border-radius:999px}
+#abrirMenu{display:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font:700 15px inherit}
+@media(max-width:940px){#abrirMenu{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);flex-direction:column;align-items:stretch;padding:10px 16px 18px;border-bottom:1px solid var(--line)}.menu.aberto{display:flex}.sub div{position:static;display:grid;box-shadow:none;border:0;padding:0 0 0 12px}.sub>button::after{content:''}.menu .btn{margin:8px 0 0}.faixa .esq span+span{display:none}}
+</style>
+<div class="faixa"><div class="wrap">
+  <div class="esq"><span><svg class="ico"><use href="#i-pin"/></svg>Teresina · Piauí</span> <span>CRECI-PI 0679</span></div>
+  <div class="dir">
+    <a href="https://www.instagram.com/erineuda_monte_imoveis/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
+    <a class="zapLink" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-zap"/></svg>Fale com a corretora</a>
+  </div>
+</div></div>
+<header class="topo"><div class="wrap">
+  <a class="marca" href="#inicio" aria-label="Montese Imóveis — início"><img src="icone-ouro.png" alt=""><span><b>MONTESE</b><small>IMÓVEIS</small></span></a>
+  <button id="abrirMenu" aria-expanded="false" aria-controls="menu">Menu</button>
+  <nav class="menu" id="menu">
+    <a href="#inicio">Início</a>
+    <div class="sub"><button type="button">Imóveis</button><div>
+      <a href="#casas">Casas</a><a href="#apartamentos">Apartamentos</a><a href="#terrenos">Terrenos e lotes</a><a href="#imoveis">Ver todos os imóveis</a></div></div>
+    <div class="sub"><button type="button">Bairros</button><div id="menuBairros"></div></div>
+    <a href="#quem-somos">Quem somos</a>
+    <a href="#contato">Contato</a>
+    <a class="btn btn-ouro" href="#anunciar">Anunciar imóvel</a>
+  </nav>
+</div></header>
+
+<main id="home">
+<style>
+.hero{position:relative;color:#fff;background:var(--esc);overflow:hidden;padding:clamp(34px,5vw,64px) 0 clamp(60px,7vw,96px)}
+.hero video,.hero .fundo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .fundo{background:#1C2015 url(teresina-poster.jpg) center/cover no-repeat}.hero .fundo svg{display:none}
+.hero .fundo svg{position:absolute;right:0;bottom:0;width:min(70%,820px);height:auto;opacity:.35}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,23,14,.92) 0%,rgba(20,23,14,.7) 45%,rgba(20,23,14,.25) 100%)}
+.hero .wrap{position:relative;z-index:1}
+.trilha{font-size:14px;color:#C9C8B6;margin-bottom:18px}.trilha b{color:#fff}
+.pill{display:inline-flex;gap:6px;align-items:center;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;color:var(--ouro)}
+.hero h1{font-size:clamp(40px,6vw,66px);margin:18px 0 16px;max-width:12em}
+.hero h1 span{color:var(--ouro)}
+.hero p{font-size:18px;color:#DCDACB;max-width:36em;margin:0 0 30px}
+.busca{background:var(--card);color:var(--ink);border-radius:22px;padding:16px;max-width:900px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.abas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--bg);border-radius:999px;padding:5px;margin-bottom:14px}
+.abas button{min-height:42px;border:0;border-radius:999px;background:none;color:var(--mute);font:700 14px 'Nunito Sans',sans-serif;cursor:pointer;display:flex;gap:6px;align-items:center;justify-content:center}
+.abas button[aria-pressed=true]{background:var(--esc);color:#fff}
+.campos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;border:1px solid var(--line);border-radius:14px;align-items:stretch}
+.campos label{display:flex;flex-direction:column;justify-content:center;padding:8px 14px;border-right:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--mute)}
+.campos select,.campos input{border:0;background:none;color:var(--ink);font:600 15px 'Nunito Sans',sans-serif;padding:4px 0;min-height:30px;width:100%}
+.campos .btn{margin:6px;border-radius:12px}
+.linha2{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:12px;font-weight:800;color:var(--mute)}
+.linha2 button{min-width:44px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13px 'Nunito Sans',sans-serif;cursor:pointer;padding:0 12px}
+.linha2 button[aria-pressed=true]{background:var(--esc);color:#fff;border-color:var(--esc)}
+@media(max-width:760px){.campos{grid-template-columns:1fr 1fr}.campos label{border-bottom:1px solid var(--line)}.campos .btn{grid-column:1/-1}.abas{grid-template-columns:1fr 1fr;border-radius:16px}}
+</style>
+<section class="hero" id="inicio">
+  <div class="fundo"><svg viewBox="0 0 800 400" aria-hidden="true"><g fill="#B8B98A">
+    <rect x="40" y="120" width="90" height="280"/><rect x="150" y="60" width="110" height="340"/><rect x="280" y="170" width="80" height="230"/>
+    <rect x="380" y="20" width="120" height="380"/><rect x="520" y="140" width="90" height="260"/><rect x="630" y="90" width="120" height="310"/></g>
+    </svg></div>
+  <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="teresina-poster.jpg" aria-hidden="true"></video>
+  <div class="wrap">
+    <div class="trilha">Início / Imóveis / <b>Teresina</b></div>
+    <span class="pill"><svg class="ico"><use href="#i-pin"/></svg>Teresina · PI</span>
+    <h1>Imóveis à venda em <span>Teresina</span></h1>
+    <p id="heroSub">Casas, apartamentos, terrenos e lotes selecionados pela Montese Imóveis, com atendimento direto da corretora do primeiro contato à entrega das chaves.</p>
+    <form class="busca" id="busca" role="search">
+      <div class="abas" id="abas">
+        <button type="button" data-tipo="" aria-pressed="true"><svg class="ico"><use href="#i-chave"/></svg>Todos</button>
+        <button type="button" data-tipo="Casa" aria-pressed="false"><svg class="ico"><use href="#i-casa"/></svg>Casas</button>
+        <button type="button" data-tipo="Apartamento" aria-pressed="false"><svg class="ico"><use href="#i-predio"/></svg>Apartamentos</button>
+        <button type="button" data-tipo="Terreno" aria-pressed="false"><svg class="ico"><use href="#i-lote"/></svg>Terrenos e lotes</button>
+      </div>
+      <div class="campos">
+        <label>BAIRRO<select id="fBairro"><option value="">Todos os bairros</option></select></label>
+        <label>PREÇO ATÉ<select id="fPreco"><option value="">Qualquer valor</option><option value="200000">R$ 200 mil</option><option value="400000">R$ 400 mil</option><option value="700000">R$ 700 mil</option><option value="1000000">R$ 1 milhão</option><option value="1500000">R$ 1,5 milhão</option></select></label>
+        <label>ÁREA MÍN. (m²)<input id="fMin" inputmode="numeric" placeholder="Ex.: 80"></label>
+        <label>PALAVRA-CHAVE<input id="fTxt" placeholder="Condomínio, rua…"></label>
+        <button class="btn btn-ouro" type="submit"><svg class="ico"><use href="#i-busca"/></svg>Buscar</button>
+      </div>
+      <div class="linha2" id="quartos">QUARTOS
+        <button type="button" data-q="0" aria-pressed="true">Qualquer</button><button type="button" data-q="1" aria-pressed="false">1+</button><button type="button" data-q="2" aria-pressed="false">2+</button><button type="button" data-q="3" aria-pressed="false">3+</button><button type="button" data-q="4" aria-pressed="false">4+</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+.procura{position:relative;z-index:2;margin-top:-34px}
+.procura .caixa{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 40px -30px rgba(0,0,0,.4)}
+.procura h3{font-size:15px;display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.procura h3 .ico{color:var(--ouro2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chips:last-child{margin:0}
+.chips button{display:inline-flex;gap:6px;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font:700 14px 'Nunito Sans',sans-serif;cursor:pointer}
+.chips button:hover{border-color:var(--ouro)}.chips .ico{width:16px;height:16px;color:var(--ouro2)}
+.chips small{color:var(--mute);font-weight:600}
+</style>
+<section class="procura"><div class="wrap"><div class="caixa">
+  <h3><svg class="ico"><use href="#i-busca"/></svg>O que você procura em Teresina?</h3>
+  <div class="chips" id="chipsTipo"></div>
+  <h3><svg class="ico"><use href="#i-pin"/></svg>Bairros em Teresina</h3>
+  <div class="chips" id="chipsBairro"></div>
+</div></div></section>
+
+<style>
+.secao{padding:clamp(44px,6vw,76px) 0}
+.cab{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.cab a,.cab button{font-weight:800;font-size:14px;text-decoration:none;color:var(--oliva);background:none;border:0;cursor:pointer;min-height:44px;font-family:inherit}
+:root[data-theme=dark] .cab a{color:var(--ouro)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px rgba(0,0,0,.45)}
+.mid{position:relative;aspect-ratio:4/3;background:var(--foto);color:var(--mute);display:grid;place-items:center;text-align:center;font-size:13px;font-weight:700}
+.mid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mid>a{position:absolute;inset:0;display:grid;place-items:center;text-decoration:none}
+.mid .ico{width:34px;height:34px;display:block;margin:0 auto 6px;opacity:.6}
+.tag{position:absolute;top:12px;left:12px;background:#2FA65A;color:#fff;font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;z-index:1}
+.tag.dest{background:var(--ouro);color:#1B1F15}
+.fav{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#3E4533;display:grid;place-items:center;cursor:pointer;z-index:1}
+.fav[aria-pressed=true]{color:#C0392B}.fav[aria-pressed=true] .ico{fill:currentColor}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1B1F15;font-size:18px;cursor:pointer;opacity:0;transition:opacity .2s;z-index:1}
+.card:hover .seta,.seta:focus-visible{opacity:1}.seta.e{left:10px}.seta.d{right:10px}
+@media(hover:none){.seta{opacity:1}}
+.pontos{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px;z-index:1}
+.pontos i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55)}.pontos i.on{width:16px;border-radius:4px;background:#fff}
+.inf{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tipo{font-size:12px;font-weight:800;color:var(--oliva);letter-spacing:.03em}.tipo span{color:var(--mute);font-weight:600}
+:root[data-theme=dark] .tipo{color:var(--ouro)}
+.inf h3{font-size:18px;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.inf h3 a{text-decoration:none}
+.loc{display:flex;gap:5px;align-items:center;color:var(--mute);font-size:14px}.loc .ico{width:15px;height:15px;color:var(--ouro2)}
+.nums{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--mute);font-size:14px;font-weight:700;margin:6px 0 8px}
+.nums span{display:inline-flex;gap:5px;align-items:center}.nums .ico{width:17px;height:17px;color:var(--oliva)}
+.rod{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.preco{font-size:21px;font-weight:800;white-space:nowrap}
+.rod a{font-weight:800;font-size:14px;text-decoration:none;color:var(--oliva);min-height:44px;display:flex;align-items:center}
+:root[data-theme=dark] .rod a{color:var(--ouro)}
+.vazio{grid-column:1/-1;padding:36px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--mute)}
+</style>
+<section class="secao" id="imoveis"><div class="wrap">
+  <div class="cab"><div><div class="olho">SELEÇÃO MONTESE</div><h2 id="tituloLista">Destaques em Teresina</h2></div><button type="button" id="limpar">Ver todos (<span id="total"></span>) →</button></div>
+  <div class="grade" id="lista"></div>
+  <p class="nota" id="notaExemplo" style="margin-top:16px">Imóveis, valores e fotos de exemplo — serão substituídos pelos cadastrados no painel da imobiliária.</p>
+</div></section>
+
+<style>
+.escura{background:var(--esc);color:#fff}
+.escura .olho{color:var(--ouro)}.escura .cab a{color:var(--ouro)}
+.altos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.alto{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#4A5338,#2A2F20);text-decoration:none;display:flex;align-items:flex-end}
+.alto .ph{position:absolute;inset:0;display:grid;place-items:center;color:#9FA387;font-size:13px;font-weight:700;text-align:center}
+.alto .ph .ico{width:38px;height:38px;display:block;margin:0 auto 6px}
+.alto .tx{position:relative;padding:22px;background:linear-gradient(transparent,rgba(10,12,6,.85));width:100%}
+.alto .tag{background:var(--ouro);color:#1B1F15}
+.alto h3{font-size:20px;font-weight:800;margin-bottom:6px}.alto b{color:var(--ouro);font-size:15px}
+@media(max-width:820px){.altos{grid-template-columns:1fr}.alto{aspect-ratio:16/10}}
+</style>
+<section class="secao escura"><div class="wrap">
+  <div class="cab"><div><div class="olho">ALTO PADRÃO</div><h2>Imóveis exclusivos em Teresina</h2></div><a href="#imoveis" id="verAltos">Ver todos →</a></div>
+  <div class="altos" id="altos"></div>
+</div></section>
+
+<style>
+.seo .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.seo p{color:var(--mute);font-size:17px;max-width:38em}
+.seo .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.foto-corretora{aspect-ratio:4/5;border-radius:24px;background:var(--foto);display:grid;place-items:center;color:var(--mute);font-weight:700;font-size:14px;text-align:center}
+.foto-corretora .ico{width:40px;height:40px;display:block;margin:0 auto 8px}
+.pilares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.pilares div{border-top:3px solid var(--ouro);padding-top:10px;font-size:14px;color:var(--mute)}.pilares b{display:block;color:var(--ink);font-size:15px}
+@media(max-width:820px){.seo .wrap{grid-template-columns:1fr}.foto-corretora{aspect-ratio:16/10}.pilares{grid-template-columns:1fr}}
+</style>
+<section class="secao seo" id="quem-somos"><div class="wrap">
+  <div>
+    <div class="olho">QUEM SOMOS</div>
+    <h2>Comprar imóvel em Teresina com a Montese Imóveis</h2>
+    <p>A Montese Imóveis é conduzida pela corretora Erineuda Monte, que atende pessoalmente cada cliente em todas as etapas: escolha do imóvel, visitas, negociação, orientação sobre financiamento e documentação até a assinatura do contrato.</p>
+    <p>Trabalhamos com casas, apartamentos, terrenos e lotes nos principais bairros de Teresina, com uma seleção enxuta de imóveis conferidos de perto.</p>
+    <div class="pilares">
+      <div><b>Atendimento direto</b>Você fala com a corretora, sem intermediários.</div>
+      <div><b>Financiamento</b>Orientação sobre crédito e uso do FGTS.</div>
+      <div><b>CRECI-PI 0679</b>Imobiliária regularmente registrada.</div>
+    </div>
+    <div class="acoes"><a class="btn btn-esc" href="#imoveis">Ver imóveis em Teresina</a><a class="btn btn-zap zapLink" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-zap"/></svg>Falar com a corretora</a></div>
+  </div>
+  <div class="foto-corretora"><div><svg class="ico"><use href="#i-foto"/></svg>Espaço para a foto da Erineuda</div></div>
+</div></section>
+
+<style>
+.anunciar{background:var(--card);border-block:1px solid var(--line)}
+.anunciar .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.anunciar p{color:var(--mute)}
+form.lead{display:grid;gap:12px}
+form.lead label{font-size:13px;font-weight:800;color:var(--mute);display:grid;gap:5px}
+form.lead input,form.lead select,form.lead textarea{min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px 'Nunito Sans',sans-serif;padding:10px 14px}
+form.lead textarea{min-height:90px;resize:vertical}
+.retorno{display:none;border:1px solid var(--ouro);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:820px){.anunciar .wrap{grid-template-columns:1fr}.dois{grid-template-columns:1fr}}
+</style>
+<section class="secao anunciar" id="anunciar"><div class="wrap">
+  <div>
+    <div class="olho">PROPRIETÁRIO</div>
+    <h2>Quer vender seu imóvel? Anuncie com a Montese</h2>
+    <p>Cuidamos da divulgação no site, no Instagram e em anúncios pagos, filtramos os interessados e acompanhamos as visitas e a negociação. Preencha os dados e a corretora entra em contato.</p>
+    <p class="nota">Ao enviar, abrimos o WhatsApp da corretora com a mensagem já escrita.</p>
+  </div>
+  <form class="lead" id="formAnunciar">
+    <div class="dois"><label>Seu nome<input name="nome" required autocomplete="name"></label><label>Telefone<input name="tel" required inputmode="tel" autocomplete="tel"></label></div>
+    <div class="dois"><label>Tipo do imóvel<select name="tipo"><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Lote</option></select></label><label>Bairro<input name="bairro" required></label></div>
+    <label>Detalhes (quartos, área, valor pretendido)<textarea name="msg"></textarea></label>
+    <button class="btn btn-ouro" type="submit">Enviar pelo WhatsApp</button>
+    <div class="retorno" role="status"></div>
+  </form>
+</div></section>
+
+<section class="secao" id="contato"><div class="wrap">
+  <div class="anunciar" style="background:none;border:0"><div class="wrap" style="padding:0">
+  <div>
+    <div class="olho">CONTATO</div>
+    <h2>Conte o que você procura</h2>
+    <p style="color:var(--mute)">Tipo de imóvel, bairro e valor que cabe no seu planejamento. A corretora responde com as opções que combinam com você, inclusive as que ainda não estão no site.</p>
+    <p><b>WhatsApp:</b> <span class="zapTxt"></span><br><b>Instagram:</b> @erineuda_monte_imoveis<br><b>Atuação:</b> Teresina · Piauí</p>
+  </div>
+  <form class="lead" id="formContato">
+    <div class="dois"><label>Seu nome<input name="nome" required autocomplete="name"></label><label>Telefone<input name="tel" required inputmode="tel" autocomplete="tel"></label></div>
+    <label>O que você procura?<textarea name="msg" placeholder="Ex.: apartamento de 3 quartos no Jóquei até R$ 700 mil"></textarea></label>
+    <button class="btn btn-esc" type="submit">Enviar pelo WhatsApp</button>
+    <div class="retorno" role="status"></div>
+  </form>
+  </div></div>
+</div></section>
+</main>
+
+<style>
+#detalhe{display:none;padding:28px 0 70px}
+.voltar{display:inline-flex;gap:6px;align-items:center;min-height:44px;font-size:14px;color:var(--mute);text-decoration:none}
+.voltar b{color:var(--ink)}
+.d-cab{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin:8px 0 20px}
+.d-cab h1{font-size:clamp(28px,3.8vw,40px)}.d-cab .preco{font-size:clamp(26px,3vw,34px)}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:clamp(300px,42vw,470px)}
+.gal .mid{aspect-ratio:auto;border-radius:16px}.gal .mid:first-child{grid-row:1/3}
+.gal .mais{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.94);color:#1B1F15;border:0;border-radius:999px;min-height:40px;padding:0 14px;font:800 13px 'Nunito Sans',sans-serif;cursor:pointer}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr;height:auto}.gal .mid{aspect-ratio:4/3}.gal .mid:first-child{grid-column:1/3;grid-row:auto}.gal .mid:nth-child(n+4){display:none}}
+.d-corpo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,44px);margin-top:28px}
+.ficha{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:26px}
+.ficha div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mute);display:grid;gap:2px}
+.ficha .ico{color:var(--ouro2);width:20px;height:20px}.ficha b{font-size:20px;color:var(--ink)}
+.d-corpo h2{font-size:24px;margin:8px 0 10px}.d-corpo p{color:var(--mute)}
+.carac{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;padding:0;list-style:none}
+.carac li{display:flex;gap:8px;align-items:center}.carac li::before{content:'✓';color:var(--ouro2);font-weight:800}
+.lado{position:sticky;top:96px;align-self:start;display:grid;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:12px}
+.box h3{font-size:19px}.box .btn{width:100%}
+.sim label{font-size:13px;font-weight:800;color:var(--mute);display:grid;gap:4px}
+.sim input{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px 'Nunito Sans',sans-serif;padding:0 12px}
+.sim output{font-size:26px;font-weight:800;display:block}
+@media(max-width:900px){.d-corpo{grid-template-columns:1fr}.lado{position:static}}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,12,6,.92);display:none;flex-direction:column;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .tr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:1100px;margin:0 auto;width:100%}
+.modal .mid{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/10;border-radius:16px}
+.modal .ctl{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.modal .ctl button{min-width:48px;min-height:48px;border-radius:999px;border:0;background:#fff;color:#1B1F15;font:800 16px 'Nunito Sans',sans-serif;cursor:pointer;padding:0 16px}
+</style>
+<section id="detalhe"><div class="wrap" id="detalheConteudo"></div></section>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Fotos do imóvel"><div class="tr" id="modalTr"></div>
+  <div class="ctl"><button type="button" id="mAnt" aria-label="Foto anterior">‹</button><button type="button" id="mFechar">Fechar</button><button type="button" id="mProx" aria-label="Próxima foto">›</button></div></div>
+
+<style>
+.rodape{background:var(--esc);color:#C9C8B6;font-size:14px;padding:56px 0 90px}
+.rodape .wrap{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px}
+.rodape img{width:150px;height:auto;margin-bottom:12px}
+.rodape h4{color:#fff;font-size:13px;letter-spacing:.06em;margin:0 0 12px}
+.rodape a{display:block;text-decoration:none;padding:4px 0}.rodape a:hover{color:var(--ouro)}
+.copy{grid-column:1/-1;border-top:1px solid #3A402E;padding-top:18px;font-size:13px}
+@media(max-width:820px){.rodape .wrap{grid-template-columns:1fr 1fr}.rodape .wrap>div:first-child{grid-column:1/-1}}
+.zapFlut{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--zap);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
+.zapFlut .ico{width:30px;height:30px;stroke-width:1.6}
+.barra{display:none}
+@media(max-width:700px){.barra{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line)}
+.barra a{display:grid;justify-items:center;gap:2px;padding:8px 0 10px;font-size:12px;font-weight:700;text-decoration:none;color:var(--mute)}
+.barra .ico{width:22px;height:22px;color:var(--oliva)}.zapFlut{bottom:78px}}
+</style>
+<footer class="rodape"><div class="wrap">
+  <div><img src="logo.png" alt="Montese Imóveis"><p>Casas, apartamentos, terrenos e lotes à venda em Teresina, com atendimento direto da corretora Erineuda Monte.</p></div>
+  <div><h4>IMÓVEIS</h4><a href="#casas">Casas</a><a href="#apartamentos">Apartamentos</a><a href="#terrenos">Terrenos e lotes</a><a href="#imoveis">Todos os imóveis</a></div>
+  <div><h4>A EMPRESA</h4><a href="#quem-somos">Quem somos</a><a href="#contato">Contato</a><a href="#anunciar">Anunciar imóvel</a></div>
+  <div><h4>FALE CONOSCO</h4><a class="zapLink zapTxt" href="#" target="_blank" rel="noopener"></a><a href="https://www.instagram.com/erineuda_monte_imoveis/" target="_blank" rel="noopener">@erineuda_monte_imoveis</a><span>Teresina · PI</span></div>
+  <div class="copy">© <span id="ano"></span> Montese Imóveis · CRECI-PI 0679 · Teresina – Piauí</div>
+</div></footer>
+<a class="zapFlut zapLink" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="ico"><use href="#i-zap"/></svg></a>
+<nav class="barra" aria-label="Atalhos">
+  <a href="#inicio"><svg class="ico"><use href="#i-casa"/></svg>Início</a><a href="#inicio" id="atalhoBusca"><svg class="ico"><use href="#i-busca"/></svg>Busca</a>
+  <a href="#imoveis"><svg class="ico"><use href="#i-chave"/></svg>Imóveis</a><a href="#contato"><svg class="ico"><use href="#i-zap"/></svg>Contato</a>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script>
+<script>
+(async () => {
+const VIDEO_HERO = innerWidth < 700 ? 'teresina-mobile.mp4' : 'teresina.mp4'; // vídeo do Flow em loop contínuo (emenda com fusão suave)
+const ZAP = '558699072969', ZAP_TXT = '(86) 9907-2969';
+const MOSTRAR_ALUGUEL = false;    // aluguel é terceirizado: campo existe, mas fica fora do site
+const zap = msg => `https://wa.me/${ZAP}?text=${encodeURIComponent(msg)}`;
+
+// Exemplos: usados só enquanto o site não estiver ligado ao Supabase.
+let imoveis = [
+ {ref:'MON001',slug:'apartamento-3-quartos-joquei',titulo:'Apartamento 3 quartos com varanda gourmet no Jóquei',tipo:'Apartamento',finalidade:'venda',bairro:'Jóquei',preco:690000,area:112,quartos:3,banheiros:3,vagas:2,destaque:true,fotos:[],
+  descricao:'Apartamento em andar alto, com sala integrada à varanda gourmet e vista livre. Condomínio com piscina, academia e salão de festas, a poucos minutos da Av. Dom Severino.',carac:['Varanda gourmet','Piscina','Academia','Salão de festas','Portaria 24h','Elevador']},
+ {ref:'MON002',slug:'casa-condominio-4-suites-vale-do-gaviao',titulo:'Casa em condomínio fechado com 4 suítes',tipo:'Casa',finalidade:'venda',bairro:'Vale do Gavião',preco:1180000,area:260,quartos:4,banheiros:5,vagas:3,destaque:true,fotos:[],
+  descricao:'Casa térrea em condomínio fechado, com piscina privativa e espaço gourmet. Pé-direito alto e muita ventilação natural.',carac:['Piscina privativa','Espaço gourmet','Condomínio fechado','Segurança 24h','Energia solar','Jardim']},
+ {ref:'MON003',slug:'apartamento-2-quartos-uruguai',titulo:'Apartamento 2 quartos pronto para morar no Uruguai',tipo:'Apartamento',finalidade:'venda',bairro:'Uruguai',preco:320000,area:64,quartos:2,banheiros:2,vagas:1,destaque:false,fotos:[],
+  descricao:'Apartamento bem distribuído, com armários planejados. Perto de supermercados, escolas e do Shopping Rio Poty.',carac:['Armários planejados','Piscina','Playground','Elevador']},
+ {ref:'MON004',slug:'casa-3-quartos-gurupi',titulo:'Casa 3 quartos com quintal no Gurupi',tipo:'Casa',finalidade:'venda',bairro:'Gurupi',preco:285000,area:140,quartos:3,banheiros:2,vagas:2,destaque:false,fotos:[],
+  descricao:'Casa térrea em rua calçada, com garagem para dois carros e quintal amplo. Aceita financiamento bancário.',carac:['Quintal','Garagem coberta','Aceita financiamento','Área de serviço']},
+ {ref:'MON005',slug:'apartamento-alto-padrao-fatima',titulo:'Apartamento alto padrão com 4 suítes no Fátima',tipo:'Apartamento',finalidade:'venda',bairro:'Fátima',preco:1450000,area:210,quartos:4,banheiros:5,vagas:3,destaque:true,fotos:[],
+  descricao:'Um apartamento por andar, hall privativo, living para três ambientes e varanda com churrasqueira. Lazer completo.',carac:['Hall privativo','Varanda com churrasqueira','Lazer completo','Gerador','Quadra','Espaço kids']},
+ {ref:'MON006',slug:'terreno-500m2-morros',titulo:'Terreno de 500 m² em rua residencial nos Morros',tipo:'Terreno',finalidade:'venda',bairro:'Morros',preco:220000,area:500,quartos:0,banheiros:0,vagas:0,destaque:false,fotos:[],
+  descricao:'Terreno plano, murado, com documentação regularizada, em rua tranquila e de fácil acesso à zona leste.',carac:['Plano','Murado','Documentação regular']},
+ {ref:'MON007',slug:'lote-condominio-santa-isabel',titulo:'Lote em condomínio horizontal no Santa Isabel',tipo:'Lote',finalidade:'venda',bairro:'Santa Isabel',preco:165000,area:300,quartos:0,banheiros:0,vagas:0,destaque:false,fotos:[],
+  descricao:'Lote em condomínio com infraestrutura pronta: ruas pavimentadas, iluminação e área de lazer. Possibilidade de parcelamento.',carac:['Condomínio fechado','Infraestrutura pronta','Área de lazer','Parcelamento']},
+ {ref:'MON008',slug:'apartamento-3-quartos-sao-cristovao',titulo:'Apartamento 3 quartos nascente no São Cristóvão',tipo:'Apartamento',finalidade:'venda',bairro:'São Cristóvão',preco:480000,area:89,quartos:3,banheiros:2,vagas:2,destaque:true,fotos:[],
+  descricao:'Apartamento nascente, sala para dois ambientes e cozinha americana. Região valorizada, perto de comércio e serviços.',carac:['Nascente','Piscina','Churrasqueira','Portaria 24h']}
+];
+
+// Supabase: carrega os imóveis cadastrados no painel
+const CFG = window.MONTESE_CONFIG || {};
+let sb = null, doBanco = false;
+if (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase) {
+  try {
+    sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+    const { data, error } = await sb.from('imoveis').select('*').eq('publicado', true).neq('status', 'vendido')
+      .order('destaque', { ascending: false }).order('ordem').order('criado_em', { ascending: false });
+    if (error) throw error;
+    const url = p => /^https?:/.test(p) ? p : sb.storage.from('imoveis').getPublicUrl(p).data.publicUrl;
+    imoveis = data.map(r => ({ ref: r.ref, slug: r.slug, titulo: r.titulo, tipo: r.tipo, finalidade: r.finalidade, status: r.status,
+      bairro: r.bairro, condominio: r.condominio, preco: +r.preco || 0, area: +r.area || 0, quartos: r.quartos || 0, banheiros: r.banheiros || 0,
+      vagas: r.vagas || 0, destaque: r.destaque, fotos: (r.fotos || []).map(url), descricao: r.descricao || '', carac: r.caracteristicas || [] }));
+    doBanco = true;
+  } catch (e) { console.warn('Supabase indisponível, exibindo exemplos.', e); sb = null; }
+}
+imoveis = imoveis.filter(i => MOSTRAR_ALUGUEL || i.finalidade === 'venda');
+if (doBanco) document.getElementById('notaExemplo')?.remove();
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const ic = n => `<svg class="ico"><use href="#i-${n}"/></svg>`;
+const grupo = t => t === 'Lote' ? 'Terreno' : t;
+let favs = []; try { favs = JSON.parse(localStorage.getItem('montese-favs') || '[]'); } catch(e) {}
+const salvaFavs = () => { try { localStorage.setItem('montese-favs', JSON.stringify(favs)); } catch(e) {} };
+
+// Links de WhatsApp e vídeo
+document.querySelectorAll('.zapLink').forEach(a => a.href = zap('Olá! Vim pelo site da Montese Imóveis e gostaria de falar sobre um imóvel.'));
+document.querySelectorAll('.zapTxt').forEach(e => e.textContent = ZAP_TXT);
+if (VIDEO_HERO) { const v = $('heroVideo'); v.src = VIDEO_HERO; v.play().catch(()=>{}); }
+
+const fotoBox = (i, n) => i.fotos[n] ? `<img src="${esc(i.fotos[n])}" alt="${esc(i.titulo)} — foto ${n+1}" loading="lazy">` : `<div>${ic('foto')}Foto ${n+1} do imóvel</div>`;
+const nums = i => i.quartos
+  ? `<span>${ic('cama')}${i.quartos}</span><span>${ic('banho')}${i.banheiros}</span><span>${ic('carro')}${i.vagas}</span><span>${ic('area')}${i.area} m²</span>`
+  : `<span>${ic('area')}${i.area} m²</span>`;
+const card = i => { const n = Math.max(i.fotos.length, 4); return `<article class="card" data-ref="${esc(i.ref)}" data-n="${n}" data-i="0">
+  <div class="mid"><a href="#imovel-${esc(i.slug)}" aria-label="${esc(i.titulo)}" class="fbox">${fotoBox(i,0)}</a>
+   <span class="tag ${i.destaque||i.status==='reservado'?'dest':''}">${i.status==='reservado'?'Reservado':i.destaque?'Destaque':'À venda'}</span>
+   <button class="fav" type="button" aria-label="Favoritar" aria-pressed="${favs.includes(i.ref)}">${ic('cor')}</button>
+   <button class="seta e" type="button" aria-label="Foto anterior">‹</button><button class="seta d" type="button" aria-label="Próxima foto">›</button>
+   <div class="pontos">${Array.from({length:n},(_,k)=>`<i class="${k?'':'on'}"></i>`).join('')}</div></div>
+  <div class="inf"><div class="tipo">${esc(i.tipo.toUpperCase())} <span>· Ref. ${esc(i.ref)}</span></div>
+   <h3><a href="#imovel-${esc(i.slug)}">${esc(i.titulo)}</a></h3>
+   <div class="loc">${ic('pin')}${esc(i.bairro)}, Teresina - PI</div>
+   <div class="nums">${nums(i)}</div>
+   <div class="rod"><span class="preco">${brl(i.preco)}</span><a href="#imovel-${esc(i.slug)}">Detalhes →</a></div></div></article>`; };
+
+// Filtros
+const f = {tipo:'', quartos:0, soDestaque:true};
+const bairros = [...new Set(imoveis.map(i => i.bairro))].sort((a,b)=>a.localeCompare(b,'pt'));
+bairros.forEach(b => $('fBairro').insertAdjacentHTML('beforeend', `<option>${esc(b)}</option>`));
+$('menuBairros').innerHTML = bairros.map(b => `<a href="#imoveis" data-bairro="${esc(b)}">${esc(b)}</a>`).join('');
+const conta = fn => imoveis.filter(fn).length;
+$('chipsTipo').innerHTML = [['Apartamento','predio','Apartamentos'],['Casa','casa','Casas'],['Terreno','lote','Terrenos e lotes']]
+  .map(([t,icn,nome]) => `<button type="button" data-tipo="${t}">${ic(icn)}${nome} <small>(${conta(i=>grupo(i.tipo)===t)})</small></button>`).join('')
+  + `<button type="button" data-fav="1">${ic('cor')}Meus favoritos</button>`;
+$('chipsBairro').innerHTML = bairros.map(b => `<button type="button" data-bairro="${esc(b)}">${ic('pin')}${esc(b)} <small>(${conta(i=>i.bairro===b)})</small></button>`).join('');
+$('total').textContent = imoveis.length;
+
+let soFavs = false;
+const listar = () => {
+  const b = $('fBairro').value, p = +$('fPreco').value || Infinity, min = +$('fMin').value || 0, t = $('fTxt').value.trim().toLowerCase();
+  const filtrando = f.tipo || b || p < Infinity || min || t || f.quartos || soFavs;
+  const r = imoveis.filter(i => (!f.tipo || grupo(i.tipo)===f.tipo) && (!b || i.bairro===b) && i.preco<=p && i.area>=min &&
+      i.quartos>=f.quartos && (!t || (i.titulo+' '+i.descricao+' '+i.bairro).toLowerCase().includes(t)) &&
+      (!soFavs || favs.includes(i.ref)) && (filtrando || !f.soDestaque || i.destaque));
+  $('tituloLista').textContent = soFavs ? 'Meus favoritos' : filtrando ? `${r.length} ${r.length===1?'imóvel encontrado':'imóveis encontrados'} em Teresina` : 'Destaques em Teresina';
+  $('lista').innerHTML = r.length ? r.map(card).join('') : `<div class="vazio">${soFavs?'Você ainda não favoritou nenhum imóvel. Toque no coração dos cards para guardar aqui.':'Nenhum imóvel com esses filtros. A corretora pode ter opções que ainda não estão no site:'} <a href="${zap('Olá! Procuro um imóvel em Teresina e não encontrei no site.')}" target="_blank" rel="noopener">fale pelo WhatsApp</a>.</div>`;
+};
+const marcaAba = () => document.querySelectorAll('#abas button').forEach(x => x.setAttribute('aria-pressed', x.dataset.tipo === f.tipo));
+const irLista = () => { if (location.hash.startsWith('#imovel-')) location.hash = 'imoveis'; else $('imoveis').scrollIntoView(); };
+$('abas').addEventListener('click', e => { const x = e.target.closest('button'); if (!x) return; f.tipo = x.dataset.tipo; marcaAba(); soFavs=false; listar(); });
+$('quartos').addEventListener('click', e => { const x = e.target.closest('button'); if (!x) return; f.quartos = +x.dataset.q; document.querySelectorAll('#quartos button').forEach(y => y.setAttribute('aria-pressed', y===x)); listar(); });
+$('busca').addEventListener('submit', e => { e.preventDefault(); soFavs=false; listar(); irLista(); });
+['fBairro','fPreco'].forEach(id => $(id).addEventListener('change', () => { soFavs=false; listar(); }));
+['fMin','fTxt'].forEach(id => $(id).addEventListener('input', listar));
+const limpar = () => { $('busca').reset(); f.tipo=''; f.quartos=0; soFavs=false; marcaAba(); document.querySelectorAll('#quartos button').forEach(y => y.setAttribute('aria-pressed', y.dataset.q==='0')); };
+$('limpar').addEventListener('click', () => { limpar(); f.soDestaque = false; listar(); });
+document.addEventListener('click', e => {
+  const chip = e.target.closest('[data-bairro],[data-tipo],[data-fav]');
+  if (chip && (chip.closest('.chips') || chip.closest('#menuBairros'))) {
+    e.preventDefault(); limpar(); f.soDestaque = false;
+    if (chip.dataset.bairro) $('fBairro').value = chip.dataset.bairro;
+    if (chip.dataset.tipo) { f.tipo = chip.dataset.tipo; marcaAba(); }
+    if (chip.dataset.fav) soFavs = true;
+    listar(); irLista(); $('menu').classList.remove('aberto'); return;
+  }
+  const c = e.target.closest('.card'); if (!c) return;
+  const fav = e.target.closest('.fav');
+  if (fav) { const r = c.dataset.ref; favs = favs.includes(r) ? favs.filter(x=>x!==r) : [...favs, r]; salvaFavs(); fav.setAttribute('aria-pressed', favs.includes(r)); return; }
+  const s = e.target.closest('.seta');
+  if (s) { const n = +c.dataset.n, k = (+c.dataset.i + (s.classList.contains('d')?1:-1) + n) % n; c.dataset.i = k;
+    const im = imoveis.find(i => i.ref === c.dataset.ref); c.querySelector('.fbox').innerHTML = fotoBox(im, k);
+    c.querySelectorAll('.pontos i').forEach((p,j) => p.classList.toggle('on', j===k)); }
+});
+
+// Alto padrão
+const altos = [...imoveis].sort((a,b) => b.preco - a.preco).slice(0,3);
+$('altos').innerHTML = altos.map(i => `<a class="alto" href="#imovel-${esc(i.slug)}">${i.fotos[0]?`<img src="${esc(i.fotos[0])}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:`<div class="ph"><div>${ic('foto')}Foto do imóvel</div></div>`}
+  <span class="tag">Alto padrão</span><div class="tx"><h3>${esc(i.tipo)} — ${esc(i.bairro)}, Teresina</h3><b>${brl(i.preco)}</b></div></a>`).join('');
+$('verAltos').addEventListener('click', e => { e.preventDefault(); limpar(); f.soDestaque=false; $('fPreco').value=''; listar(); irLista(); });
+
+// Página do imóvel
+let modalN = 0;
+const detalhe = i => {
+  const n = Math.max(i.fotos.length, 8);
+  const outros = imoveis.filter(o => o !== i && (grupo(o.tipo)===grupo(i.tipo) || o.bairro===i.bairro)).slice(0,3);
+  document.title = `${i.titulo} — Montese Imóveis`;
+  const msg = `Olá! Tenho interesse no imóvel Ref. ${i.ref} — ${i.titulo} (${brl(i.preco)}). Podemos agendar uma visita?`;
+  $('detalheConteudo').innerHTML = `
+  <a class="voltar" href="#imoveis">Início / Imóveis / <b>${esc(i.bairro)}</b></a>
+  <div class="d-cab"><div><div class="tipo">${esc(i.tipo.toUpperCase())} <span>· Ref. ${esc(i.ref)}</span></div><h1>${esc(i.titulo)}</h1>
+   <div class="loc" style="margin-top:8px">${ic('pin')}${esc(i.bairro)}, Teresina - PI</div></div><div class="preco">${brl(i.preco)}</div></div>
+  <div class="gal">${[0,1,2,3,4].map(k => `<div class="mid">${fotoBox(i,k)}${k===4?`<button class="mais" type="button" id="verFotos">Ver todas as ${n} fotos</button>`:''}</div>`).join('')}</div>
+  <div class="d-corpo"><div>
+   <div class="ficha">${i.quartos?`<div>${ic('cama')}<b>${i.quartos}</b>quartos</div><div>${ic('banho')}<b>${i.banheiros}</b>banheiros</div><div>${ic('carro')}<b>${i.vagas}</b>vagas</div>`:''}<div>${ic('area')}<b>${i.area} m²</b>${i.quartos?'área privativa':'área total'}</div></div>
+   <h2>Sobre o imóvel</h2><p>${esc(i.descricao)}</p>
+   <h2>Características</h2><ul class="carac">${i.carac.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
+  </div><aside class="lado">
+   <div class="box"><h3>Gostou deste imóvel?</h3><p class="nota" style="margin:0">Fale direto com a corretora Erineuda Monte — CRECI-PI 0679.</p>
+    <a class="btn btn-zap" href="${zap(msg)}" target="_blank" rel="noopener">${ic('zap')}Agendar visita pelo WhatsApp</a>
+    <span class="nota">Ou ligue: ${ZAP_TXT}</span></div>
+   <form class="box sim" id="sim"><h3>Simule o financiamento</h3>
+    <div class="dois" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+     <label>Entrada (R$)<input id="sEnt" inputmode="numeric" value="${Math.round(i.preco*0.2)}"></label>
+     <label>Prazo (anos)<input id="sPrazo" inputmode="numeric" value="30"></label></div>
+    <label>Juros ao ano (%)<input id="sJuros" inputmode="decimal" value="11,5"></label>
+    <div><span class="nota">Parcela estimada (tabela Price)</span><output id="sOut"></output></div>
+    <span class="nota">Estimativa sem seguros e taxas. O valor real depende do banco e da análise de crédito.</span>
+   </form></aside></div>
+  ${outros.length?`<div class="cab" style="margin-top:44px"><div><div class="olho">VEJA TAMBÉM</div><h2>Imóveis parecidos</h2></div></div><div class="grade">${outros.map(card).join('')}</div>`:''}`;
+  const calc = () => { const pv = i.preco - (+$('sEnt').value.replace(/\D/g,'')||0), m = (+$('sPrazo').value||30)*12, j = (parseFloat($('sJuros').value.replace(',','.'))||0)/100/12;
+    const pmt = pv<=0 ? 0 : j ? pv*j/(1-(1+j)**-m) : pv/m; $('sOut').textContent = brl(Math.max(0,pmt)) + '/mês'; };
+  $('sim').addEventListener('input', calc); $('sim').addEventListener('submit', e => e.preventDefault()); calc();
+  $('modalTr').innerHTML = Array.from({length:n}, (_,k) => `<div class="mid">${fotoBox(i,k)}</div>`).join('');
+  $('verFotos').onclick = () => { $('modal').classList.add('on'); $('mFechar').focus(); };
+};
+const passo = d => { const t = $('modalTr'); t.scrollBy({left:d*t.clientWidth, behavior:'smooth'}); };
+$('mAnt').onclick = () => passo(-1); $('mProx').onclick = () => passo(1);
+$('mFechar').onclick = () => $('modal').classList.remove('on');
+addEventListener('keydown', e => { if (!$('modal').classList.contains('on')) return; if (e.key==='Escape') $('modal').classList.remove('on'); if (e.key==='ArrowLeft') passo(-1); if (e.key==='ArrowRight') passo(1); });
+
+// Formulários -> WhatsApp com mensagem pronta
+const envia = (form, origem, montar) => form.addEventListener('submit', async e => {
+  e.preventDefault(); const d = Object.fromEntries(new FormData(form)); const texto = montar(d), url = zap(texto);
+  const r = form.querySelector('.retorno'); r.style.display = 'block';
+  let salvo = false;
+  if (sb) { const { error } = await sb.from('leads').insert({ origem, nome: d.nome.trim(), telefone: d.tel.trim(), mensagem: texto.slice(0, 2000) }); salvo = !error; }
+  r.innerHTML = `Obrigado, ${esc(d.nome)}! ${salvo ? 'Recebemos seu contato. ' : ''}<a href="${url}" target="_blank" rel="noopener"><b>Toque aqui para enviar também pelo WhatsApp</b></a> e agilizar o atendimento.`;
+  if (salvo) form.querySelectorAll('input,textarea').forEach(x => x.value = '');
+});
+envia($('formAnunciar'), 'anunciar', d => `Olá! Quero anunciar meu imóvel com a Montese.\nNome: ${d.nome}\nTelefone: ${d.tel}\nTipo: ${d.tipo}\nBairro: ${d.bairro}\nDetalhes: ${d.msg}`);
+envia($('formContato'), 'contato', d => `Olá! Vim pelo site da Montese Imóveis.\nNome: ${d.nome}\nTelefone: ${d.tel}\nProcuro: ${d.msg}`);
+
+// Rotas: #imovel-slug abre a página do imóvel; #casas, #apartamentos, #terrenos filtram
+const rota = () => {
+  const h = location.hash.slice(1);
+  const im = h.startsWith('imovel-') && imoveis.find(i => i.slug === h.slice(7));
+  $('home').style.display = im ? 'none' : ''; $('detalhe').style.display = im ? 'block' : 'none';
+  $('menu').classList.remove('aberto'); $('modal').classList.remove('on');
+  if (im) { detalhe(im); scrollTo(0,0); return; }
+  document.title = 'Montese Imóveis';
+  const atalhos = {casas:'Casa', apartamentos:'Apartamento', terrenos:'Terreno'};
+  if (h in atalhos) { limpar(); f.soDestaque=false; f.tipo = atalhos[h]; marcaAba(); listar(); $('imoveis').scrollIntoView(); return; }
+  const alvo = h && document.getElementById(h); if (alvo) alvo.scrollIntoView();
+};
+addEventListener('hashchange', rota);
+$('abrirMenu').addEventListener('click', () => { const m = $('menu'); m.classList.toggle('aberto'); $('abrirMenu').setAttribute('aria-expanded', m.classList.contains('aberto')); });
+$('atalhoBusca').addEventListener('click', e => { e.preventDefault(); if (location.hash.startsWith('#imovel-')) location.hash = 'inicio'; setTimeout(() => { $('inicio').scrollIntoView(); $('fTxt').focus({preventScroll:true}); }, 50); });
+$('ano').textContent = new Date().getFullYear();
+listar(); rota();
+})();
+</script>
+</body>
+</html>
