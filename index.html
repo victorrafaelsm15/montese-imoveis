@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Montese Imóveis</title>
-<meta name="description" content="Casas, apartamentos, terrenos e lotes à venda em Teresina - PI. Montese Imóveis, CRECI-PI 0679.">
+<meta name="description" content="Casas, apartamentos, terrenos e lotes à venda em Teresina - PI. Montese Imóveis, CRECI-PI PJ 0679.">
 <link rel="icon" href="icone-ouro.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
@@ -12,10 +12,11 @@
 /* VOICE: imobiliária digital confiável, direta, de alto padrão — no molde do site de referência (Triunfo).
    IDEA: vitrine de imóveis: hero escuro com vídeo aéreo de Teresina, card de busca branco, vitrine de cards.
    PICTURE: vídeo aéreo do Flow no topo (com fundo de prédios em tom oliva até o vídeo chegar).
-   COLOUR and TYPE: oliva-escuro #262B1E/#3E4533 no lugar do azul-marinho, dourado #D9B44A no lugar do amarelo; Nunito Sans.
-   LAYOUT: barra superior, cabeçalho branco, hero + busca, chips, destaques, faixa escura, texto SEO, anunciar, rodapé. */
+   COLOUR and TYPE: faixas em verde-claro da logo #DEE3A0/#EEF1D2 com texto #2B3022 e dourado escuro #735716; botões oliva #262B1E/#3E4533, dourado #D9B44A; Nunito Sans.
+   LAYOUT: barra superior, cabeçalho branco, hero + busca, chips, destaques, faixa alto padrão, texto SEO, anunciar, rodapé. */
 :root{color-scheme:light dark;
 --esc:#262B1E;--oliva:#3E4533;--ouro:#D9B44A;--ouro2:#9C7A22;--zap:#25D366;
+--claro:#DEE3A0;--claro2:#EEF1D2;--tx:#2B3022;--ouro3:#735716;
 --bg:light-dark(#F7F6F1,#16190F);--card:light-dark(#FFFFFF,#22261A);--ink:light-dark(#1B1F15,#EEECE0);
 --mute:light-dark(#6B705F,#AEB09C);--line:light-dark(#E6E3D8,#363B2B);--foto:light-dark(#E9E6DA,#2C3122);--chip:light-dark(#FFFFFF,#2A2F21)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -54,11 +55,11 @@ h2{font-size:clamp(26px,3.2vw,34px)}a{color:inherit}
 </svg>
 
 <style>
-.faixa{background:var(--esc);color:#D8D6C6;font-size:14px}
+.faixa{background:var(--claro);color:var(--tx);font-size:14px;color-scheme:light}
 .faixa .wrap{display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:38px;flex-wrap:wrap}
 .faixa span,.faixa a{display:inline-flex;gap:6px;align-items:center;text-decoration:none}
-.faixa .ico{width:16px;height:16px;color:var(--ouro)}
-.faixa .dir{display:flex;gap:16px;align-items:center}.faixa .dir a:last-child{color:var(--ouro);font-weight:700}
+.faixa .ico{width:16px;height:16px;color:var(--ouro3)}
+.faixa .dir{display:flex;gap:16px;align-items:center}.faixa .dir a:last-child{color:var(--ouro3);font-weight:700}
 .topo{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
 .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px}
 .marca{display:flex;align-items:center;gap:10px;text-decoration:none}
@@ -79,7 +80,7 @@ h2{font-size:clamp(26px,3.2vw,34px)}a{color:inherit}
 @media(max-width:940px){#abrirMenu{display:block}.menu{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);flex-direction:column;align-items:stretch;padding:10px 16px 18px;border-bottom:1px solid var(--line)}.menu.aberto{display:flex}.sub div{position:static;display:grid;box-shadow:none;border:0;padding:0 0 0 12px}.sub>button::after{content:''}.menu .btn{margin:8px 0 0}.faixa .esq span+span{display:none}}
 </style>
 <div class="faixa"><div class="wrap">
-  <div class="esq"><span><svg class="ico"><use href="#i-pin"/></svg>Teresina · Piauí</span> <span>CRECI-PI 0679</span></div>
+  <div class="esq"><span><svg class="ico"><use href="#i-pin"/></svg>Teresina · Piauí</span> <span>CRECI-PI PJ 0679</span></div>
   <div class="dir">
     <a href="https://www.instagram.com/erineuda_monte_imoveis/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-insta"/></svg></a>
     <a class="zapLink" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-zap"/></svg>Fale com a corretora</a>
@@ -101,11 +102,11 @@ h2{font-size:clamp(26px,3.2vw,34px)}a{color:inherit}
 
 <main id="home">
 <style>
-.hero{position:relative;color:#fff;background:var(--esc);overflow:hidden;padding:clamp(34px,5vw,64px) 0 clamp(60px,7vw,96px)}
+.hero{position:relative;color:#fff;background:var(--claro2);overflow:hidden;padding:clamp(34px,5vw,64px) 0 clamp(60px,7vw,96px)}
 .hero video,.hero .fundo{position:absolute;top:0;left:0;right:0;width:100%;height:min(56.25vw,100%);object-fit:cover;object-position:50% 22%}
 .hero .fundo{background:#1C2015 url(teresina-poster.jpg) center/cover no-repeat}.hero .fundo svg{display:none}
 .hero .fundo svg{position:absolute;right:0;bottom:0;width:min(70%,820px);height:auto;opacity:.35}
-.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,43,30,0) 0,rgba(38,43,30,0) calc(min(56.25vw,100%) - 220px),var(--esc) min(56.25vw,100%)),linear-gradient(90deg,rgba(20,23,14,.88) 0%,rgba(20,23,14,.6) 45%,rgba(20,23,14,.15) 100%)}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,43,30,0) 0,rgba(38,43,30,0) calc(min(56.25vw,100%) - 220px),var(--claro2) min(56.25vw,100%)),linear-gradient(90deg,rgba(20,23,14,.88) 0%,rgba(20,23,14,.6) 45%,rgba(20,23,14,.15) 100%)}
 .hero .wrap{position:relative;z-index:1}
 .trilha{font-size:14px;color:#C9C8B6;margin-bottom:18px}.trilha b{color:#fff}
 .pill{display:inline-flex;gap:6px;align-items:center;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:999px;padding:6px 14px;font-weight:700;font-size:14px;color:var(--ouro)}
@@ -127,7 +128,7 @@ h2{font-size:clamp(26px,3.2vw,34px)}a{color:inherit}
 .hero{padding-top:28px}
 .hero video,.hero .fundo{height:min(72vh,560px);bottom:auto}
 .hero .fundo{background-image:url(teresina-poster-mobile.jpg)}
-.hero::after{background:linear-gradient(180deg,rgba(20,23,14,.45) 0%,rgba(20,23,14,.35) 30%,rgba(20,23,14,.8) min(60vh,460px),var(--esc) min(72vh,560px))}
+.hero::after{background:linear-gradient(180deg,rgba(20,23,14,.45) 0%,rgba(20,23,14,.35) 30%,rgba(20,23,14,.8) min(60vh,460px),var(--claro2) min(72vh,560px))}
 .trilha{display:none}.hero h1{margin-top:min(26vh,200px)}.hero p{font-size:16px}}
 @media(max-width:760px){.campos{grid-template-columns:1fr 1fr}.campos label{border-bottom:1px solid var(--line)}.campos .btn{grid-column:1/-1}.abas{grid-template-columns:1fr 1fr;border-radius:16px}}
 </style>
@@ -222,8 +223,9 @@ h2{font-size:clamp(26px,3.2vw,34px)}a{color:inherit}
 </div></section>
 
 <style>
-.escura{background:var(--esc);color:#fff}
-.escura .olho{color:var(--ouro)}.escura .cab a{color:var(--ouro)}
+.escura{background:var(--claro);color:var(--tx);color-scheme:light}
+.escura .olho{color:var(--ouro3)}.escura .cab a{color:var(--ouro3)}
+.alto{color:#fff}
 .altos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .alto{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,#4A5338,#2A2F20);text-decoration:none;display:flex;align-items:flex-end}
 .alto .ph{position:absolute;inset:0;display:grid;place-items:center;color:#9FA387;font-size:13px;font-weight:700;text-align:center}
@@ -242,11 +244,10 @@ h2{font-size:clamp(26px,3.2vw,34px)}a{color:inherit}
 .seo .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
 .seo p{color:var(--mute);font-size:17px;max-width:38em}
 .seo .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
-.foto-corretora{aspect-ratio:4/5;border-radius:24px;background:var(--foto);display:grid;place-items:center;color:var(--mute);font-weight:700;font-size:14px;text-align:center}
-.foto-corretora .ico{width:40px;height:40px;display:block;margin:0 auto 8px}
+.foto-corretora{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:24px;background:var(--foto);object-fit:cover;object-position:50% 15%}
 .pilares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
 .pilares div{border-top:3px solid var(--ouro);padding-top:10px;font-size:14px;color:var(--mute)}.pilares b{display:block;color:var(--ink);font-size:15px}
-@media(max-width:820px){.seo .wrap{grid-template-columns:1fr}.foto-corretora{aspect-ratio:16/10}.pilares{grid-template-columns:1fr}}
+@media(max-width:820px){.seo .wrap{grid-template-columns:1fr}.foto-corretora{aspect-ratio:4/5;max-width:420px;margin-inline:auto}.pilares{grid-template-columns:1fr}}
 </style>
 <section class="secao seo" id="quem-somos"><div class="wrap">
   <div>
@@ -257,11 +258,11 @@ h2{font-size:clamp(26px,3.2vw,34px)}a{color:inherit}
     <div class="pilares">
       <div><b>Atendimento direto</b>Você fala com a corretora, sem intermediários.</div>
       <div><b>Financiamento</b>Orientação sobre crédito e uso do FGTS.</div>
-      <div><b>CRECI-PI 0679</b>Imobiliária regularmente registrada.</div>
+      <div><b>CRECI-PI PJ 0679</b>Imobiliária regularmente registrada.</div>
     </div>
     <div class="acoes"><a class="btn btn-esc" href="#imoveis">Ver imóveis em Teresina</a><a class="btn btn-zap zapLink" href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-zap"/></svg>Falar com a corretora</a></div>
   </div>
-  <div class="foto-corretora"><div><svg class="ico"><use href="#i-foto"/></svg>Espaço para a foto da Erineuda</div></div>
+  <img class="foto-corretora" src="erineuda-corretora.jpg" width="728" height="910" loading="lazy" alt="Erineuda Monte, corretora da Montese Imóveis">
 </div></section>
 
 <style>
@@ -275,6 +276,7 @@ form.lead textarea{min-height:90px;resize:vertical}
 .retorno{display:none;border:1px solid var(--ouro);border-radius:12px;padding:12px 14px;background:var(--bg)}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:820px){.anunciar .wrap{grid-template-columns:1fr}.dois{grid-template-columns:1fr}}
+#contato{background:var(--claro2);color:var(--tx);color-scheme:light;--mute:#4F553F;--ouro2:var(--ouro3)}
 </style>
 <section class="secao anunciar" id="anunciar"><div class="wrap">
   <div>
@@ -346,26 +348,26 @@ form.lead textarea{min-height:90px;resize:vertical}
   <div class="ctl"><button type="button" id="mAnt" aria-label="Foto anterior">‹</button><button type="button" id="mFechar">Fechar</button><button type="button" id="mProx" aria-label="Próxima foto">›</button></div></div>
 
 <style>
-.rodape{background:var(--esc);color:#C9C8B6;font-size:14px;padding:56px 0 90px}
+.rodape{background:var(--claro);color:var(--tx);font-size:14px;padding:56px 0 90px;color-scheme:light}
 .rodape .wrap{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px}
 .rodape img{width:150px;height:auto;margin-bottom:12px}
-.rodape h4{color:#fff;font-size:13px;letter-spacing:.06em;margin:0 0 12px}
-.rodape a{display:block;text-decoration:none;padding:4px 0}.rodape a:hover{color:var(--ouro)}
-.copy{grid-column:1/-1;border-top:1px solid #3A402E;padding-top:18px;font-size:13px}
+.rodape h4{color:var(--tx);font-size:13px;letter-spacing:.06em;margin:0 0 12px}
+.rodape a{display:block;text-decoration:none;padding:4px 0}.rodape a:hover{color:var(--ouro3)}
+.copy{grid-column:1/-1;border-top:1px solid rgba(43,48,34,.2);padding-top:18px;font-size:13px}
 @media(max-width:820px){.rodape .wrap{grid-template-columns:1fr 1fr}.rodape .wrap>div:first-child{grid-column:1/-1}}
 .zapFlut{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:var(--zap);color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.5)}
 .zapFlut .ico{width:30px;height:30px;stroke-width:1.6}
 .barra{display:none}
-@media(max-width:700px){.barra{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line)}
-.barra a{display:grid;justify-items:center;gap:2px;padding:8px 0 10px;font-size:12px;font-weight:700;text-decoration:none;color:var(--mute)}
+@media(max-width:700px){.barra{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--claro);border-top:1px solid rgba(43,48,34,.18);color-scheme:light}
+.barra a{display:grid;justify-items:center;gap:2px;padding:8px 0 10px;font-size:12px;font-weight:700;text-decoration:none;color:var(--tx)}
 .barra .ico{width:22px;height:22px;color:var(--oliva)}.zapFlut{bottom:78px}}
 </style>
 <footer class="rodape"><div class="wrap">
-  <div><img src="logo.png" alt="Montese Imóveis"><p>Casas, apartamentos, terrenos e lotes à venda em Teresina, com atendimento direto da corretora Erineuda Monte.</p></div>
+  <div><img src="logo-escura.png" alt="Montese Imóveis"><p>Casas, apartamentos, terrenos e lotes à venda em Teresina, com atendimento direto da corretora Erineuda Monte.</p></div>
   <div><h4>IMÓVEIS</h4><a href="#casas">Casas</a><a href="#apartamentos">Apartamentos</a><a href="#terrenos">Terrenos e lotes</a><a href="#imoveis">Todos os imóveis</a></div>
   <div><h4>A EMPRESA</h4><a href="#quem-somos">Quem somos</a><a href="#contato">Contato</a><a href="#anunciar">Anunciar imóvel</a></div>
   <div><h4>FALE CONOSCO</h4><a class="zapLink zapTxt" href="#" target="_blank" rel="noopener"></a><a href="https://www.instagram.com/erineuda_monte_imoveis/" target="_blank" rel="noopener">@erineuda_monte_imoveis</a><span>Teresina · PI</span></div>
-  <div class="copy">© <span id="ano"></span> Montese Imóveis · CRECI-PI 0679 · Teresina – Piauí</div>
+  <div class="copy">© <span id="ano"></span> Montese Imóveis · CRECI-PI PJ 0679 · Teresina – Piauí</div>
 </div></footer>
 <a class="zapFlut zapLink" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="ico"><use href="#i-zap"/></svg></a>
 <nav class="barra" aria-label="Atalhos">
@@ -522,7 +524,7 @@ const detalhe = i => {
    <h2>Sobre o imóvel</h2><p>${esc(i.descricao)}</p>
    <h2>Características</h2><ul class="carac">${i.carac.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>
   </div><aside class="lado">
-   <div class="box"><h3>Gostou deste imóvel?</h3><p class="nota" style="margin:0">Fale direto com a corretora Erineuda Monte — CRECI-PI 0679.</p>
+   <div class="box"><h3>Gostou deste imóvel?</h3><p class="nota" style="margin:0">Fale direto com a corretora Erineuda Monte — CRECI-PI PJ 0679.</p>
     <a class="btn btn-zap" href="${zap(msg)}" target="_blank" rel="noopener">${ic('zap')}Agendar visita pelo WhatsApp</a>
     <span class="nota">Ou ligue: ${ZAP_TXT}</span></div>
    <form class="box sim" id="sim"><h3>Simule o financiamento</h3>

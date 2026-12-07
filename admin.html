@@ -47,11 +47,11 @@ textarea{min-height:120px;resize:vertical;font-weight:500;line-height:1.5}
 
 <style>
 #login{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
-.l-foto{position:relative;background:#1C2015 url(teresina-poster.jpg) center/cover;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:40px}
-.l-foto::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,21,12,.55),rgba(18,21,12,.15) 40%,rgba(18,21,12,.85))}
+.l-foto{position:relative;background:#DEE3A0 url(teresina-poster.jpg) center/cover;color:#2B3022;display:flex;flex-direction:column;justify-content:space-between;padding:40px}
+.l-foto::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(222,227,160,.92),rgba(222,227,160,.6) 40%,rgba(222,227,160,.97) 78%)}
 .l-foto>*{position:relative}
 .l-foto img{width:170px}
-.l-foto h2{font-size:clamp(26px,3vw,36px);max-width:14em}.l-foto p{color:#D8D6C6;margin:8px 0 0}
+.l-foto h2{font-size:clamp(26px,3vw,36px);max-width:14em}.l-foto p{color:#3E4533;margin:8px 0 0}
 .l-form{display:grid;place-items:center;padding:40px 24px}
 .l-form form{width:min(100%,380px);display:grid;gap:16px}
 .l-form h1{font-size:28px}.l-form .sub{color:var(--mute);margin:-8px 0 8px}
@@ -59,7 +59,7 @@ textarea{min-height:120px;resize:vertical;font-weight:500;line-height:1.5}
 @media(max-width:820px){#login{grid-template-columns:1fr}.l-foto{min-height:220px;padding:24px}.l-foto h2{font-size:22px}}
 </style>
 <section id="login" hidden>
-  <div class="l-foto"><img src="logo.png" alt="Montese Imóveis"><div><h2>Seus imóveis, suas fotos e seus contatos em um só lugar.</h2><p>Painel exclusivo da Montese Imóveis · CRECI-PI 0679</p></div></div>
+  <div class="l-foto"><img src="logo-escura.png" alt="Montese Imóveis"><div><h2>Seus imóveis, suas fotos e seus contatos em um só lugar.</h2><p>Painel exclusivo da Montese Imóveis · CRECI-PI PJ 0679</p></div></div>
   <div class="l-form"><form id="formLogin">
     <div><h1>Entrar no painel</h1></div><p class="sub">Use o e-mail e a senha cadastrados.</p>
     <label>E-mail<input type="email" id="lEmail" required autocomplete="username" placeholder="seu@email.com"></label>
@@ -71,15 +71,15 @@ textarea{min-height:120px;resize:vertical;font-weight:500;line-height:1.5}
 
 <style>
 #app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-.lado{background:var(--esc);color:#D8D6C6;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.lado{background:#DEE3A0;color:#2B3022;padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
 .marca{display:flex;align-items:center;gap:10px;padding:4px 8px 22px}.marca img{width:38px}
-.marca b{display:block;font:600 21px/1 'EB Garamond',serif;letter-spacing:.06em;color:#E9E3C4}.marca small{display:block;font-size:11px;color:var(--ouro);letter-spacing:.1em;margin-top:3px;font-weight:700}
-.nav{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:12px;border:0;background:none;color:#D8D6C6;font-weight:700;text-align:left;cursor:pointer;text-decoration:none;width:100%}
-.nav:hover{background:var(--esc2);color:#fff}.nav[aria-pressed=true]{background:var(--ouro);color:#1B1F15}
+.marca b{display:block;font:600 21px/1 'EB Garamond',serif;letter-spacing:.06em;color:#2B3022}.marca small{display:block;font-size:11px;color:#735716;letter-spacing:.1em;margin-top:3px;font-weight:700}
+.nav{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;border-radius:12px;border:0;background:none;color:#2B3022;font-weight:700;text-align:left;cursor:pointer;text-decoration:none;width:100%}
+.nav:hover{background:rgba(62,69,51,.12);color:#2B3022}.nav[aria-pressed=true]{background:var(--oliva);color:#fff}
 .nav .cont{margin-left:auto;background:#C0392B;color:#fff;font-size:12px;border-radius:999px;padding:1px 8px}
 .nav .cont:empty{display:none}
-.lado .fim{margin-top:auto;display:grid;gap:6px;border-top:1px solid #3A402E;padding-top:12px}
-.quem{font-size:12px;color:#9FA389;padding:0 14px 6px;overflow:hidden;text-overflow:ellipsis}
+.lado .fim{margin-top:auto;display:grid;gap:6px;border-top:1px solid rgba(43,48,34,.2);padding-top:12px}
+.quem{font-size:12px;color:#4F553F;padding:0 14px 6px;overflow:hidden;text-overflow:ellipsis}
 .conteudo{padding:28px clamp(16px,3vw,40px) 90px;max-width:1240px;width:100%}
 .cab{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
 .cab h1{font-size:28px}.cab p{margin:4px 0 0;color:var(--mute)}
