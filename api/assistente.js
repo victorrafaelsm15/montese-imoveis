@@ -26,7 +26,7 @@ const ESQUEMA = {
         'valor_condominio', 'iptu', 'descricao', 'caracteristicas'],
       properties: {
         titulo: anulavel('string'),
-        tipo: { type: ['string', 'null'], enum: [...TIPOS, null] },
+        tipo: { anyOf: [{ type: 'string', enum: TIPOS }, { type: 'null' }] },
         preco: anulavel('number'),
         bairro: anulavel('string'),
         condominio: anulavel('string'),
