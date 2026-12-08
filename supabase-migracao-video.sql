@@ -11,3 +11,7 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('videos', 'videos', true, 52428800, array['video/mp4', 'image/jpeg'])
 on conflict (id) do update
   set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
+
+-- O gerador de vídeo (GitHub Actions) usa a chave service_role: ela precisa ler o imóvel e gravar video_url/video_status.
+grant usage on schema public to service_role;
+grant select, update on public.imoveis to service_role;
