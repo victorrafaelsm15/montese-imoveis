@@ -1,0 +1,46 @@
+name: Vídeo do imóvel
+
+# Disparado pelo /api/assistente quando um imóvel é publicado (repository_dispatch "gerar-video"),
+# ou à mão em Actions → "Vídeo do imóvel" → Run workflow, informando o id do imóvel.
+on:
+  repository_dispatch:
+    types: [gerar-video]
+  workflow_dispatch:
+    inputs:
+      id:
+        description: id (uuid) do imóvel
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: video-${{ github.event.client_payload.id || inputs.id }}
+  cancel-in-progress: true
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      IMOVEL_ID: ${{ github.event.client_payload.id || inputs.id }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar ffmpeg e Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet "pillow>=11,<14"
+
+      - name: Gerar e enviar o vídeo
+        run: python video/gerar_video.py --id "$IMOVEL_ID" --enviar --saida saida
+
+      - name: Marcar erro no imóvel
+        if: failure()
+        run: python video/gerar_video.py --id "$IMOVEL_ID" --marcar-erro
