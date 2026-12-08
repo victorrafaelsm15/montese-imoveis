@@ -453,7 +453,7 @@ const CFG = window.MONTESE_CONFIG || {};
 let sb = null, doBanco = false;
 if (CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase) {
   try {
-    sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+    sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } }); // site público: consulta sempre como visitante (ignora sessão vencida do painel)
     const { data, error } = await sb.from('imoveis').select('*').eq('publicado', true).neq('status', 'vendido')
       .order('destaque', { ascending: false }).order('ordem').order('criado_em', { ascending: false });
     if (error) throw error;
