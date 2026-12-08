@@ -296,7 +296,10 @@ def capa(foto_im, imovel):
     im.paste(lg, (W - 60 - lg.width, 150), lg)
     d = ImageDraw.Draw(im)
     tipo = (imovel.get('tipo') or 'Imóvel').upper()
-    d.text((70, 1110), f'{tipo} À VENDA · {(imovel.get("bairro") or "").upper()}', font=fonte('Bold', 34), fill=OURO)
+    chamada, tam = f'{tipo} À VENDA · {(imovel.get("bairro") or "").upper()}', 34
+    while tam > 22 and d.textlength(chamada, font=fonte('Bold', tam)) > W - 140:
+        tam -= 2
+    d.text((70, 1110), chamada, font=fonte('Bold', tam), fill=OURO)
     f = fonte('ExtraBold', 64)
     linhas = quebra(d, imovel.get('titulo') or '', f, W - 140)[:3]
     y = 1170
