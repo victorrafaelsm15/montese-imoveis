@@ -34,6 +34,7 @@ export async function rest(token, caminho, { method = 'GET', body, prefer } = {}
   const dados = texto ? JSON.parse(texto) : null;
   if (!r.ok) {
     const msg = dados?.message || `Erro ${r.status} no banco`;
+    if (/video_status/.test(msg)) throw new ErroHttp(500, 'Falta rodar a migração supabase-migracao-video.sql no Supabase.');
     if (/fotos_ambientes|video_url|instagram_/.test(msg)) throw new ErroHttp(500, 'Falta rodar a migração supabase-migracao-assistente.sql no Supabase.');
     if (/permission denied/i.test(msg)) throw new ErroHttp(500, 'Sem permissão no banco. Rode o arquivo supabase-permissoes.sql no Supabase.');
     throw new ErroHttp(500, msg);

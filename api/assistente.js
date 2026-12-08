@@ -3,6 +3,7 @@
 // Ações (POST JSON, com "Authorization: Bearer <token do Supabase>"):
 //   { acao: "conversar", texto, fotos: [caminhos], fotos_ambientes: [..], dados: {..}, historico: [{papel, texto}] }
 //   { acao: "publicar",  dados: {..}, fotos: [caminhos], fotos_ambientes: [..] }
+//   { acao: "gerar_video", id }   (gera de novo o vídeo de um imóvel)
 import Anthropic from '@anthropic-ai/sdk';
 import { exigeAdmin, rest, urlFoto, caminhoValido, ErroHttp } from './_supabase.js';
 
@@ -204,7 +205,45 @@ async function publicar(body, token, req) {
   };
   const [linha] = await rest(token, 'imoveis?select=id,ref,slug', { method: 'POST', body: registro, prefer: 'return=representation' });
   const origem = `https://${req.headers['x-forwarded-host'] || req.headers.host}`;
-  return { id: linha.id, ref: linha.ref, slug: linha.slug, link: `${origem}/#imovel-${linha.slug}` };
+  let video = 'indisponivel', videoErro = '';
+  try { video = await disparaVideo(linha.id, token); } catch (e) { console.error('[assistente] vídeo não disparado:', e.message); videoErro = e instanceof ErroHttp ? e.message : 'Não consegui pedir o vídeo agora.'; }
+  return { id: linha.id, ref: linha.ref, slug: linha.slug, link: `${origem}/#imovel-${linha.slug}`, video, ...(videoErro ? { video_erro: videoErro } : {}) };
+}
+
+// Vídeo automático: pede ao GitHub Actions (workflow "Vídeo do imóvel") que gere o vídeo deste imóvel.
+// Usa GITHUB_DISPATCH_TOKEN (token do GitHub só deste repositório, permissão Contents: Read and write), guardado na Vercel.
+const REPO = process.env.GITHUB_REPO ||
+  (process.env.VERCEL_GIT_REPO_OWNER && process.env.VERCEL_GIT_REPO_SLUG
+    ? `${process.env.VERCEL_GIT_REPO_OWNER}/${process.env.VERCEL_GIT_REPO_SLUG}` : 'victorrafaelsm15/montese-imoveis');
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+
+async function disparaVideo(id, token) {
+  const gh = (process.env.GITHUB_DISPATCH_TOKEN || '').trim();
+  if (!gh) return 'sem_configuracao';
+  const r = await fetch(`https://api.github.com/repos/${REPO}/dispatches`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${gh}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'montese-imoveis', 'Content-Type': 'application/json' },
+    body: JSON.stringify({ event_type: 'gerar-video', client_payload: { id } }),
+  });
+  if (!r.ok) {
+    const msg = (await r.text()).slice(0, 200);
+    console.error('[assistente] GitHub recusou o disparo do vídeo', r.status, msg);
+    throw new ErroHttp(502, r.status === 401 || r.status === 403 || r.status === 404
+      ? 'O token do GitHub (GITHUB_DISPATCH_TOKEN) está vencido ou sem permissão.' : 'O GitHub não aceitou o pedido do vídeo agora. Tente de novo.');
+  }
+  await rest(token, `imoveis?id=eq.${id}`, { method: 'PATCH', body: { video_status: 'gerando' }, prefer: 'return=minimal' });
+  return 'gerando';
+}
+
+async function gerarVideo(body, token) {
+  const id = String(body.id || '');
+  if (!UUID.test(id)) throw new ErroHttp(400, 'Imóvel inválido.');
+  const linhas = await rest(token, `imoveis?id=eq.${id}&select=id`);
+  if (!linhas?.length) throw new ErroHttp(404, 'Imóvel não encontrado.');
+  const video = await disparaVideo(id, token);
+  if (video === 'sem_configuracao') throw new ErroHttp(500, 'O vídeo automático ainda não está configurado (falta GITHUB_DISPATCH_TOKEN na Vercel).');
+  return { video };
 }
 
 export default async function handler(req, res) {
@@ -215,6 +254,7 @@ export default async function handler(req, res) {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
     if (body.acao === 'conversar') return res.status(200).json(await conversar(body));
     if (body.acao === 'publicar') return res.status(200).json(await publicar(body, token, req));
+    if (body.acao === 'gerar_video') return res.status(200).json(await gerarVideo(body, token));
     throw new ErroHttp(400, 'Ação desconhecida.');
   } catch (e) {
     const status = e instanceof ErroHttp ? e.status : 500;
