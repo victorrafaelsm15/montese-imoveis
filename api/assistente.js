@@ -149,14 +149,16 @@ async function conversar(body) {
     });
   } catch (e) {
     // Log do erro real da Anthropic (sem a chave): status, tipo, mensagem e um diagnóstico do formato da chave.
-    console.error('[assistente] erro da Anthropic', JSON.stringify({
+    const diag = {
       status: e?.status, tipo: e?.error?.error?.type, mensagem: e?.error?.error?.message || e?.message, request_id: e?.requestID || e?.request_id,
       chave: { tamanho: chave.length, prefixo_padrao: chave.startsWith('sk-ant-'), espacos_ou_quebras: /\s/.test(chave), aspas: /["']/.test(chave) },
-    }));
-    if (e instanceof Anthropic.AuthenticationError) throw new ErroHttp(500, 'A chave da IA (ANTHROPIC_API_KEY) não está configurada ou é inválida na Vercel.');
-    if (e instanceof Anthropic.RateLimitError) throw new ErroHttp(503, 'A IA está ocupada agora. Tente de novo em um minuto.');
-    if (e instanceof Anthropic.BadRequestError) throw new ErroHttp(502, `A IA recusou o pedido: ${e.message}`);
-    if (e instanceof Anthropic.APIError) throw new ErroHttp(502, 'A IA está indisponível no momento. Tente de novo em instantes.');
+    };
+    console.error('[assistente] erro da Anthropic', JSON.stringify(diag));
+    const erroIA = (status, msg) => Object.assign(new ErroHttp(status, msg), { detalhe: diag });
+    if (e instanceof Anthropic.AuthenticationError) throw erroIA(500, 'A chave da IA (ANTHROPIC_API_KEY) não está configurada ou é inválida na Vercel.');
+    if (e instanceof Anthropic.RateLimitError) throw erroIA(503, 'A IA está ocupada agora. Tente de novo em um minuto.');
+    if (e instanceof Anthropic.BadRequestError) throw erroIA(502, `A IA recusou o pedido: ${e.message}`);
+    if (e instanceof Anthropic.APIError) throw erroIA(502, 'A IA está indisponível no momento. Tente de novo em instantes.');
     throw e;
   }
   if (resposta.stop_reason === 'refusal') throw new ErroHttp(422, 'A IA não conseguiu processar este conteúdo. Revise o texto e tente de novo.');
@@ -217,6 +219,6 @@ export default async function handler(req, res) {
   } catch (e) {
     const status = e instanceof ErroHttp ? e.status : 500;
     if (!(e instanceof ErroHttp)) console.error(e);
-    return res.status(status).json({ erro: e instanceof ErroHttp ? e.message : 'Erro inesperado no servidor. Tente de novo.' });
+    return res.status(status).json({ erro: e instanceof ErroHttp ? e.message : 'Erro inesperado no servidor. Tente de novo.', ...(e?.detalhe ? { detalhe: e.detalhe } : {}) });
   }
 }
