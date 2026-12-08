@@ -12,3 +12,9 @@
 
 ## Depois do deploy
 - Supabase → Authentication → URL Configuration → Site URL = endereço do site na Vercel.
+
+## Assistente de Cadastro (/enviar)
+- `enviar.html` — app "Montese Cadastro" (PWA). No Android, instale pelo menu do Chrome ("Instalar app") e ele aparece no "Compartilhar" do WhatsApp. No iPhone, use "Anexar fotos" e cole o texto.
+- `api/assistente.js` — função da Vercel que usa a IA (Claude) para organizar o anúncio e cadastrar o imóvel. Só aceita usuários da tabela `admins`.
+- `supabase-migracao-assistente.sql` — rode uma vez no SQL Editor do Supabase (novas colunas).
+- Variável de ambiente na Vercel: `ANTHROPIC_API_KEY` (nunca no código).

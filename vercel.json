@@ -1,7 +1,50 @@
 {
   "cleanUrls": true,
   "headers": [
-    { "source": "/(.*)\\.(mp4|jpg|png)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] },
-    { "source": "/admin", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
-  ]
+    {
+      "source": "/(.*)\\.(mp4|jpg|png)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/admin",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/enviar",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/sw-enviar.js",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        },
+        {
+          "key": "Service-Worker-Allowed",
+          "value": "/enviar"
+        }
+      ]
+    }
+  ],
+  "functions": {
+    "api/assistente.js": {
+      "maxDuration": 60
+    }
+  }
 }

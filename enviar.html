@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3E4533">
+<title>Montese Cadastro</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icone-ouro.png">
+<link rel="apple-touch-icon" href="/icone-app-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Montese Cadastro">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<style>
+:root{--esc:#20251A;--oliva:#3E4533;--ouro:#D9B44A;--ouro2:#9C7A22;--bg:#F3F2EC;--card:#fff;--ink:#1B1F15;--mute:#6B705F;--line:#E4E1D6;--erro:#B3261E;--ok:#2F7D4A;--claro:#DEE3A0}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.2}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ouro);outline-offset:2px}
+.ico{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;cursor:pointer;text-decoration:none}
+.btn.ouro{background:var(--ouro);border-color:var(--ouro);color:#1B1F15}
+.btn.esc{background:var(--oliva);border-color:var(--oliva);color:#fff}
+.btn.cheio{width:100%}
+.btn:disabled{opacity:.5;cursor:default}
+input,textarea{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:#FBFAF7;padding:12px 14px;font-size:16px}
+input:focus,textarea:focus{outline:none;border-color:var(--ouro);box-shadow:0 0 0 3px rgba(217,180,74,.25);background:#fff}
+label{display:grid;gap:6px;font-size:14px;font-weight:800;color:var(--mute)}
+.msg{padding:12px 14px;border-radius:12px;font-weight:700}.msg.erro{background:#FBEAE8;color:var(--erro)}.msg.ok{background:#E7F3EA;color:var(--ok)}
+
+.topo{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:var(--oliva);color:#fff}
+.topo img{width:30px;height:auto}.topo h1{font-size:17px;font-weight:800;flex:1}
+.topo button{background:none;border:0;color:#E9E6C9;font-weight:700;font-size:14px;min-height:44px;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:16px 14px 120px}
+
+#login form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:20px}
+#login p{color:var(--mute);margin:0}
+
+.cartao{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:12px;margin-bottom:14px}
+.cartao h2{font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cartao h2 small{font-size:13px;color:var(--mute);font-weight:700}
+.dica{font-size:14px;color:var(--mute);margin:0}
+
+.fotos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.foto{position:relative;aspect-ratio:1;border-radius:12px;overflow:hidden;background:#E9E6DA}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.foto .capa{position:absolute;top:6px;left:6px;background:var(--ouro);color:#1B1F15;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
+.foto .amb{position:absolute;left:6px;bottom:38px;background:rgba(20,24,14,.75);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.foto .acoes{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:4px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.foto .acoes button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1B1F15;font-size:17px;font-weight:800;line-height:1;cursor:pointer;display:grid;place-items:center}
+.foto .acoes button:disabled{visibility:hidden}
+.foto .env{position:absolute;inset:0;display:grid;place-items:center;background:rgba(255,255,255,.6);font-size:12px;font-weight:800}
+.anexar{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:2px dashed #CFCAB8;border-radius:14px;color:var(--oliva);font-weight:800;cursor:pointer;background:#FBFAF7}
+.anexar input{position:absolute;opacity:0;width:1px;height:1px}
+textarea#texto{min-height:150px;resize:vertical}
+
+.chat{display:grid;gap:10px;margin:6px 0 14px}
+.bolha{max-width:88%;padding:12px 14px;border-radius:18px;white-space:pre-wrap;word-wrap:break-word}
+.bolha.ia{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;justify-self:start}
+.bolha.eu{background:var(--oliva);color:#fff;border-bottom-right-radius:6px;justify-self:end}
+.bolha.erro{background:#FBEAE8;color:var(--erro);font-weight:700;justify-self:start}
+.bolha .perg{display:block;margin-top:6px;font-weight:800}
+.digitando{display:inline-flex;gap:5px;padding:16px 18px}
+.digitando i{width:8px;height:8px;border-radius:50%;background:#B7B29E;animation:pula 1s infinite}
+.digitando i:nth-child(2){animation-delay:.15s}.digitando i:nth-child(3){animation-delay:.3s}
+@keyframes pula{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-5px);opacity:1}}
+.status{font-size:13px;color:var(--mute);font-weight:700;justify-self:start}
+
+.resumo{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;max-width:100%}
+.resumo .cap{aspect-ratio:4/3;background:#E9E6DA}.resumo .cap img{width:100%;height:100%;object-fit:cover;display:block}
+.resumo .inf{padding:14px 16px;display:grid;gap:8px}
+.resumo .tipo{font-size:12px;font-weight:800;color:var(--ouro2);letter-spacing:.03em}
+.resumo h3{font-size:19px}.resumo .preco{font-size:24px;font-weight:800}
+.resumo .loc{color:var(--mute);font-weight:700;font-size:14px}
+.resumo .nums{display:flex;flex-wrap:wrap;gap:6px}
+.resumo .nums span{background:#F3F2EC;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700}
+.resumo p{margin:0;color:#3B4031}
+.resumo .car{display:flex;flex-wrap:wrap;gap:6px}.resumo .car span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700;color:var(--mute)}
+.resumo .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px 16px}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--bg);border-top:1px solid var(--line);padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.barra form{max-width:640px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
+.barra textarea{min-height:48px;max-height:140px;resize:none;border-radius:24px;padding:12px 16px}
+.barra button{width:48px;height:48px;border-radius:50%;border:0;background:var(--oliva);color:#fff;display:grid;place-items:center;cursor:pointer;flex:none}
+.barra button:disabled{opacity:.4}
+@media (prefers-reduced-motion:reduce){.digitando i{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-foto" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></symbol>
+ <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2-7z"/></symbol>
+ <symbol id="i-ia" viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z"/></symbol>
+</svg>
+
+<header class="topo"><img src="/icone-ouro.png" alt=""><h1>Montese Cadastro</h1><button type="button" id="sair" hidden>Sair</button></header>
+
+<main>
+  <section id="login" hidden>
+    <form id="formLogin">
+      <h2>Entrar</h2>
+      <p>Use o mesmo e-mail e senha do painel da Montese.</p>
+      <label>E-mail<input type="email" id="lEmail" autocomplete="username" required></label>
+      <label>Senha<input type="password" id="lSenha" autocomplete="current-password" required></label>
+      <div class="msg erro" id="lErro" hidden></div>
+      <button class="btn esc cheio" id="bEntrar">Entrar</button>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <div class="msg ok" id="aviso" hidden></div>
+
+    <div class="cartao">
+      <h2>Fotos do imóvel <small id="nFotos"></small></h2>
+      <div class="fotos" id="fotos"></div>
+      <label class="anexar"><svg class="ico"><use href="#i-foto"/></svg>Anexar fotos<input type="file" id="arquivos" accept="image/*" multiple></label>
+      <p class="dica">A primeira foto é a capa. Use ‹ › para mudar a ordem. No Android, você também pode compartilhar as fotos direto do WhatsApp para o app “Montese Cadastro”.</p>
+    </div>
+
+    <div class="cartao">
+      <h2>Texto do anúncio</h2>
+      <textarea id="texto" placeholder="Cole aqui o texto do WhatsApp ou do Instagram (pode ter emojis)."></textarea>
+      <button class="btn ouro cheio" type="button" id="organizar"><svg class="ico"><use href="#i-ia"/></svg>Organizar com a IA</button>
+    </div>
+
+    <div class="chat" id="chat" aria-live="polite"></div>
+  </section>
+</main>
+
+<div class="barra" id="barra" hidden>
+  <form id="formResp"><textarea id="resp" rows="1" placeholder="Responda aqui…" aria-label="Sua resposta"></textarea>
+  <button type="submit" id="bResp" aria-label="Enviar"><svg class="ico"><use href="#i-enviar"/></svg></button></form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="/config.js"></script>
+<script>
+(async function () {
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+var brl = function (v) { return (+v || 0).toLocaleString('pt-BR', {style:'currency', currency:'BRL', maximumFractionDigits:0}); };
+var CFG = window.MONTESE_CONFIG || {};
+var sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+var urlPublica = function (p) { return sb.storage.from('imoveis').getPublicUrl(p).data.publicUrl; };
+var CHAVE = 'montese-cadastro-rascunho';
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw-enviar.js', { scope: '/enviar' }).catch(function () {});
+
+// ---------- estado ----------
+// itens: [{ id, blob (antes de enviar), caminho (depois de enviar), previa (URL), ambiente }]
+var E = { itens: [], dados: {}, historico: [], fase: 'material', ocupado: false };
+var salva = function () {
+  var itens = E.itens.filter(function (i) { return i.caminho; }).map(function (i) { return { caminho: i.caminho, ambiente: i.ambiente || '' }; });
+  localStorage.setItem(CHAVE, JSON.stringify({ texto: $('texto').value, itens: itens, dados: E.dados, historico: E.historico, fase: E.fase, quando: Date.now() }));
+};
+var limpaRascunho = function () { localStorage.removeItem(CHAVE); };
+
+// ---------- login ----------
+var sessao = async function () { var r = await sb.auth.getSession(); return r.data.session; };
+var mostra = async function () {
+  var s = await sessao();
+  $('login').hidden = !!s; $('app').hidden = !s; $('sair').hidden = !s;
+  if (s) await inicia();
+};
+$('formLogin').addEventListener('submit', async function (e) {
+  e.preventDefault(); $('bEntrar').disabled = true; $('bEntrar').textContent = 'Entrando…';
+  var r = await sb.auth.signInWithPassword({ email: $('lEmail').value.trim(), password: $('lSenha').value });
+  $('bEntrar').disabled = false; $('bEntrar').textContent = 'Entrar';
+  if (r.error) { $('lErro').textContent = 'E-mail ou senha incorretos.'; $('lErro').hidden = false; return; }
+  $('lSenha').value = ''; $('lErro').hidden = true; mostra();
+});
+$('sair').onclick = async function () { await sb.auth.signOut(); location.reload(); };
+
+// ---------- fotos ----------
+var novoId = function () { return Math.random().toString(36).slice(2, 10); };
+var desenhaFotos = function () {
+  var n = E.itens.length;
+  $('nFotos').textContent = n ? n + (n === 1 ? ' foto' : ' fotos') : '';
+  $('fotos').innerHTML = E.itens.map(function (it, k) {
+    return '<div class="foto" data-k="' + k + '"><img src="' + esc(it.previa) + '" alt="Foto ' + (k + 1) + '">' +
+      (k === 0 ? '<span class="capa">Capa</span>' : '') + (it.ambiente ? '<span class="amb">' + esc(it.ambiente) + '</span>' : '') +
+      (!it.caminho && it.enviando ? '<span class="env">Enviando…</span>' : '') +
+      '<div class="acoes"><button type="button" data-f="esq" aria-label="Mover para antes"' + (k === 0 ? ' disabled' : '') + '>‹</button>' +
+      '<button type="button" data-f="del" aria-label="Remover foto">×</button>' +
+      '<button type="button" data-f="dir" aria-label="Mover para depois"' + (k === n - 1 ? ' disabled' : '') + '>›</button></div></div>';
+  }).join('');
+  atualizaBotao();
+};
+$('fotos').addEventListener('click', function (e) {
+  var b = e.target.closest('button'); if (!b || E.ocupado) return;
+  var k = +b.closest('.foto').dataset.k, it = E.itens;
+  if (b.dataset.f === 'esq' && k > 0) it.splice(k - 1, 0, it.splice(k, 1)[0]);
+  if (b.dataset.f === 'dir' && k < it.length - 1) it.splice(k + 1, 0, it.splice(k, 1)[0]);
+  if (b.dataset.f === 'del') { var x = it.splice(k, 1)[0]; if (x.caminho) sb.storage.from('imoveis').remove([x.caminho]); }
+  desenhaFotos(); salva();
+  if (E.fase === 'resumo') mostraResumo();
+});
+var adiciona = function (arquivos) {
+  Array.prototype.forEach.call(arquivos, function (f) {
+    if (!f || !/^image\//.test(f.type || 'image/')) return;
+    E.itens.push({ id: novoId(), blob: f, previa: URL.createObjectURL(f), ambiente: '' });
+  });
+  desenhaFotos();
+};
+$('arquivos').addEventListener('change', function (e) { adiciona(e.target.files); e.target.value = ''; });
+
+// Reduz no aparelho (máx. 2400px, JPEG 0.9) e envia ao Storage "imoveis".
+var reduz = function (file) {
+  return new Promise(function (ok, falha) {
+    var img = new Image(), u = URL.createObjectURL(file);
+    img.onload = function () {
+      var m = 2400, r = Math.min(1, m / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      c.toBlob(function (b) { b ? ok(b) : falha(new Error('Falha ao converter a foto.')); }, 'image/jpeg', 0.9);
+    };
+    img.onerror = function () { falha(new Error('Um dos arquivos não é uma imagem válida (no iPhone, prefira JPEG em vez de HEIC).')); };
+    img.src = u;
+  });
+};
+var enviaFotos = async function () {
+  var pend = E.itens.filter(function (i) { return !i.caminho; });
+  for (var n = 0; n < pend.length; n++) {
+    var it = pend[n]; it.enviando = true; desenhaFotos();
+    status('Enviando foto ' + (n + 1) + ' de ' + pend.length + '…');
+    var blob = await reduz(it.blob);
+    var caminho = 'novos/' + Date.now() + '-' + Math.random().toString(36).slice(2, 7) + '.jpg';
+    var r = await sb.storage.from('imoveis').upload(caminho, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+    it.enviando = false;
+    if (r.error) { desenhaFotos(); throw new Error('Não foi possível enviar a foto ' + (n + 1) + ': ' + r.error.message); }
+    it.caminho = caminho; it.blob = null; desenhaFotos(); salva();
+  }
+};
+
+// ---------- chat ----------
+var rola = function () { requestAnimationFrame(function () { window.scrollTo(0, document.body.scrollHeight); }); };
+var bolha = function (classe, html) { var d = document.createElement('div'); d.className = 'bolha ' + classe; d.innerHTML = html; $('chat').appendChild(d); rola(); return d; };
+var elStatus = null;
+var status = function (t) {
+  if (!elStatus) { elStatus = document.createElement('div'); elStatus.className = 'status'; $('chat').appendChild(elStatus); }
+  elStatus.textContent = t; rola();
+};
+var digitando = function (on) {
+  var d = $('digitando');
+  if (on && !d) { d = bolha('ia digitando', '<i></i><i></i><i></i>'); d.id = 'digitando'; d.setAttribute('aria-label', 'A IA está organizando'); }
+  if (!on && d) d.remove();
+  if (!on && elStatus) { elStatus.remove(); elStatus = null; }
+};
+var redesenhaChat = function () {
+  $('chat').innerHTML = ''; elStatus = null;
+  E.historico.forEach(function (m) { bolha(m.papel === 'assistente' ? 'ia' : 'eu', esc(m.texto)); });
+};
+var atualizaBotao = function () {
+  var tem = E.itens.length || $('texto').value.trim();
+  $('organizar').disabled = E.ocupado || !tem;
+  $('organizar').innerHTML = '<svg class="ico"><use href="#i-ia"/></svg>' + (E.fase === 'material' ? 'Organizar com a IA' : 'Reorganizar com a IA');
+  $('barra').hidden = E.fase !== 'conversa' && E.fase !== 'resumo';
+  $('bResp').disabled = E.ocupado;
+};
+$('texto').addEventListener('input', function () { atualizaBotao(); salva(); });
+
+var api = async function (corpo) {
+  var s = await sessao();
+  if (!s) { location.reload(); throw new Error('Sessão expirada.'); }
+  var r = await fetch('/api/assistente', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.access_token }, body: JSON.stringify(corpo) });
+  var j = {}; try { j = await r.json(); } catch (e) {}
+  if (!r.ok) throw new Error(j.erro || ('Erro ' + r.status + ' no servidor.'));
+  return j;
+};
+
+var conversar = async function () {
+  E.ocupado = true; atualizaBotao();
+  try {
+    await enviaFotos();
+    digitando(true); status('Organizando o anúncio…');
+    var j = await api({ acao: 'conversar', texto: $('texto').value, historico: E.historico, dados: E.dados,
+      fotos: E.itens.map(function (i) { return i.caminho; }), fotos_ambientes: E.itens.map(function (i) { return i.ambiente || ''; }) });
+    digitando(false);
+    E.dados = j.dados || {};
+    (j.fotos_ambientes || []).forEach(function (a, k) { if (E.itens[k]) E.itens[k].ambiente = a; });
+    desenhaFotos();
+    var fala = [j.mensagem, j.pergunta].filter(Boolean).join('\n\n');
+    if (fala) E.historico.push({ papel: 'assistente', texto: fala });
+    bolha('ia', esc(j.mensagem || '') + (j.pergunta ? '<span class="perg">' + esc(j.pergunta) + '</span>' : ''));
+    E.fase = j.completo ? 'resumo' : 'conversa';
+    if (j.completo) mostraResumo(); else { $('resp').placeholder = 'Responda aqui…'; $('resp').focus(); }
+  } catch (err) {
+    digitando(false); bolha('erro', esc(err.message || 'Algo deu errado. Tente de novo.'));
+  } finally { E.ocupado = false; atualizaBotao(); salva(); }
+};
+
+$('organizar').onclick = function () {
+  if (E.fase !== 'material' && !confirm('Reorganizar do zero com o texto e as fotos atuais? A conversa atual será apagada.')) return;
+  E.historico = []; E.dados = {}; E.fase = 'conversa'; E.itens.forEach(function (i) { i.ambiente = ''; });
+  redesenhaChat(); conversar();
+};
+$('formResp').addEventListener('submit', function (e) {
+  e.preventDefault(); var t = $('resp').value.trim(); if (!t || E.ocupado) return;
+  $('resp').value = ''; $('resp').style.height = '';
+  E.historico.push({ papel: 'corretora', texto: t }); bolha('eu', esc(t));
+  var r = document.querySelector('.resumo'); if (r) r.remove();
+  conversar();
+});
+$('resp').addEventListener('input', function () { this.style.height = 'auto'; this.style.height = Math.min(this.scrollHeight, 140) + 'px'; });
+$('resp').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !('ontouchstart' in window)) { e.preventDefault(); $('formResp').requestSubmit(); } });
+
+// ---------- resumo e publicação ----------
+var mostraResumo = function () {
+  var d = E.dados, velho = document.querySelector('.resumo'); if (velho) velho.remove();
+  var capa = E.itens[0] ? E.itens[0].previa : '';
+  var nums = [];
+  if (d.quartos) nums.push(d.quartos + (d.quartos === 1 ? ' quarto' : ' quartos'));
+  if (d.suites) nums.push(d.suites + (d.suites === 1 ? ' suíte' : ' suítes'));
+  if (d.banheiros) nums.push(d.banheiros + (d.banheiros === 1 ? ' banheiro' : ' banheiros'));
+  if (d.vagas) nums.push(d.vagas + (d.vagas === 1 ? ' vaga' : ' vagas'));
+  if (d.area) nums.push(String(d.area).replace('.', ',') + ' m²');
+  if (d.valor_condominio) nums.push('Cond. ' + brl(d.valor_condominio));
+  if (d.iptu) nums.push('IPTU ' + brl(d.iptu));
+  var el = document.createElement('div'); el.className = 'resumo';
+  el.innerHTML = '<div class="cap">' + (capa ? '<img src="' + esc(capa) + '" alt="Capa">' : '') + '</div>' +
+    '<div class="inf"><div class="tipo">' + esc((d.tipo || '').toUpperCase()) + ' À VENDA · ' + E.itens.length + ' FOTOS</div>' +
+    '<h3>' + esc(d.titulo || '') + '</h3><div class="preco">' + brl(d.preco) + '</div>' +
+    '<div class="loc">' + esc(d.bairro || '') + (d.condominio ? ' · ' + esc(d.condominio) : '') + ', Teresina - PI</div>' +
+    (nums.length ? '<div class="nums">' + nums.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+    (d.descricao ? '<p>' + esc(d.descricao) + '</p>' : '') +
+    ((d.caracteristicas || []).length ? '<div class="car">' + d.caracteristicas.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+    '</div><div class="bt"><button class="btn" type="button" data-r="corrigir">Corrigir algo</button><button class="btn ouro" type="button" data-r="publicar">Publicar no site</button></div>';
+  $('chat').appendChild(el); rola();
+  $('resp').placeholder = 'O que corrigir? Ex.: preço 320 mil';
+};
+$('chat').addEventListener('click', async function (e) {
+  var b = e.target.closest('[data-r]'); if (!b || E.ocupado) return;
+  if (b.dataset.r === 'corrigir') { $('resp').focus(); return; }
+  if (b.dataset.r === 'publicar') {
+    E.ocupado = true; atualizaBotao(); b.disabled = true; b.textContent = 'Publicando…';
+    try {
+      await enviaFotos();
+      var j = await api({ acao: 'publicar', dados: E.dados, fotos: E.itens.map(function (i) { return i.caminho; }), fotos_ambientes: E.itens.map(function (i) { return i.ambiente || ''; }) });
+      document.querySelector('.resumo .bt').remove();
+      bolha('ia', 'Pronto! O imóvel ' + esc(j.ref) + ' está publicado no site.\n<a href="' + esc(j.link) + '" target="_blank" rel="noopener"><b>Abrir a página do imóvel</b></a>');
+      var novo = bolha('ia', '<button class="btn esc" type="button" id="outro">Cadastrar outro imóvel</button>');
+      novo.style.background = 'none'; novo.style.border = '0'; novo.style.padding = '0';
+      E.fase = 'publicado'; limpaRascunho();
+      $('outro').onclick = function () { location.href = '/enviar'; };
+    } catch (err) {
+      b.disabled = false; b.textContent = 'Publicar no site'; bolha('erro', esc(err.message));
+    } finally { E.ocupado = false; atualizaBotao(); }
+  }
+});
+
+// ---------- conteúdo compartilhado (Android) e rascunho ----------
+var pegaCompartilhado = function () {
+  return new Promise(function (ok) {
+    if (!('indexedDB' in window)) return ok(null);
+    var r = indexedDB.open('montese-cadastro', 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore('compartilhado'); };
+    r.onerror = function () { ok(null); };
+    r.onsuccess = function () {
+      var db = r.result, t = db.transaction('compartilhado', 'readwrite'), loja = t.objectStore('compartilhado'), g = loja.get('ultimo');
+      g.onsuccess = function () { var v = g.result || null; if (v) loja.delete('ultimo'); t.oncomplete = function () { db.close(); ok(v); }; };
+      g.onerror = function () { ok(null); };
+    };
+  });
+};
+
+var iniciado = false;
+var inicia = async function () {
+  if (iniciado) return; iniciado = true;
+  var comp = await pegaCompartilhado();
+  var rasc = null; try { rasc = JSON.parse(localStorage.getItem(CHAVE) || 'null'); } catch (e) {}
+  if (comp) {
+    if (rasc && rasc.itens && rasc.itens.length && !confirm('Você tem um cadastro não publicado. Começar um novo com o que acabou de compartilhar?')) comp = null;
+    else limpaRascunho();
+  }
+  if (comp) {
+    $('texto').value = comp.texto || ''; adiciona(comp.arquivos || []);
+    $('aviso').textContent = 'Recebido do compartilhamento: ' + (comp.arquivos || []).length + ' foto(s)' + (comp.texto ? ' e o texto.' : '.'); $('aviso').hidden = false;
+  } else if (rasc && (rasc.itens.length || rasc.texto)) {
+    $('texto').value = rasc.texto || ''; E.dados = rasc.dados || {}; E.historico = rasc.historico || []; E.fase = rasc.fase || 'material';
+    E.itens = rasc.itens.map(function (i) { return { id: novoId(), caminho: i.caminho, previa: urlPublica(i.caminho), ambiente: i.ambiente }; });
+    desenhaFotos(); redesenhaChat(); if (E.fase === 'resumo') mostraResumo();
+    $('aviso').textContent = 'Continuando o cadastro que você começou.'; $('aviso').hidden = false;
+  }
+  if (/erro=compartilhar/.test(location.search)) { $('aviso').className = 'msg erro'; $('aviso').textContent = 'Não foi possível receber o compartilhamento. Anexe as fotos e cole o texto aqui.'; $('aviso').hidden = false; }
+  if (location.search) history.replaceState(null, '', '/enviar');
+  desenhaFotos();
+};
+
+sb.auth.onAuthStateChange(function (ev) { if (ev === 'SIGNED_OUT') location.reload(); });
+mostra();
+})();
+</script>
+</body>
+</html>
