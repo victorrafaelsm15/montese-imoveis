@@ -351,13 +351,13 @@ $('fotos').addEventListener('click', e => {
   desenhaFotos();
 });
 
-// Reduz a foto no próprio aparelho (máx. 2400px, JPEG 0.9) antes de enviar
+// Reduz a foto no próprio aparelho (máx. 1800px, JPEG) antes de enviar
 const reduz = file => new Promise((ok, falha) => {
   const img = new Image(); const u = URL.createObjectURL(file);
-  img.onload = () => { const m = 2400, r = Math.min(1, m / Math.max(img.width, img.height));
+  img.onload = () => { const m = 1800, r = Math.min(1, m / Math.max(img.width, img.height));
     const c = document.createElement('canvas'); c.width = Math.round(img.width*r); c.height = Math.round(img.height*r);
     c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
-    c.toBlob(b => b ? ok(b) : falha(new Error('Falha ao converter')), 'image/jpeg', 0.9); };
+    c.toBlob(b => b ? ok(b) : falha(new Error('Falha ao converter')), 'image/jpeg', 0.82); };
   img.onerror = () => falha(new Error('Arquivo não é uma imagem válida (no iPhone, prefira JPEG em vez de HEIC).'));
   img.src = u;
 });

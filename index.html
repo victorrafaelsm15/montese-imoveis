@@ -321,19 +321,10 @@ form.lead textarea{min-height:90px;resize:vertical}
 .voltar b{color:var(--ink)}
 .d-cab{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin:8px 0 20px}
 .d-cab h1{font-size:clamp(28px,3.8vw,40px)}.d-cab .preco{font-size:clamp(26px,3vw,34px)}
-.gal{position:relative;display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:clamp(300px,42vw,470px)}
-.gal .mid{aspect-ratio:auto;border-radius:16px;overflow:hidden;cursor:zoom-in}.gal .mid:first-child{grid-row:1/3}
-.gal .mais{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.94);color:#1B1F15;border:0;border-radius:999px;min-height:40px;padding:0 14px;font:800 13px 'Nunito Sans',sans-serif;cursor:pointer;z-index:1}
-.galm{display:none;position:relative}
-.galm .tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.galm .tr::-webkit-scrollbar{display:none}
-.galm .mid{flex:0 0 100%;aspect-ratio:4/5;scroll-snap-align:center}
-.galm .gs{position:absolute;top:calc(50% - 22px - 12px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1B1F15;font-size:26px;line-height:1;cursor:pointer;z-index:1;display:grid;place-items:center;padding:0 0 3px}
-.galm .gs.e{left:10px}.galm .gs.d{right:10px}.galm .gs:disabled{opacity:0;pointer-events:none}
-.galm .cont{position:absolute;top:10px;right:10px;background:rgba(20,24,14,.72);color:#fff;font-size:13px;font-weight:800;padding:4px 10px;border-radius:999px;z-index:1}
-.galm .bol{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;min-height:8px}
-.galm .bol i{width:7px;height:7px;border-radius:50%;background:var(--line);transition:width .2s}.galm .bol i.on{width:18px;border-radius:4px;background:var(--ouro2)}
-@media(max-width:700px){.gal{display:none}.galm{display:block}}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:clamp(300px,42vw,470px)}
+.gal .mid{aspect-ratio:auto;border-radius:16px}.gal .mid:first-child{grid-row:1/3}
+.gal .mais{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.94);color:#1B1F15;border:0;border-radius:999px;min-height:40px;padding:0 14px;font:800 13px 'Nunito Sans',sans-serif;cursor:pointer}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:2fr 1fr;height:auto}.gal .mid{aspect-ratio:4/3}.gal .mid:first-child{grid-column:1/3;grid-row:auto}.gal .mid:nth-child(n+4){display:none}}
 .d-corpo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,4vw,44px);margin-top:28px}
 .ficha{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-bottom:26px}
 .ficha div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13px;color:var(--mute);display:grid;gap:2px}
@@ -348,25 +339,16 @@ form.lead textarea{min-height:90px;resize:vertical}
 .sim input{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:16px 'Nunito Sans',sans-serif;padding:0 12px}
 .sim output{font-size:26px;font-weight:800;display:block}
 @media(max-width:900px){.d-corpo{grid-template-columns:1fr}.lado{position:static}}
-.modal{position:fixed;inset:0;z-index:60;background:#000;display:none}
-.modal.on{display:block}
-.modal .tr{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
-.modal .tr::-webkit-scrollbar{display:none}
-.modal .vf{flex:0 0 100%;width:100%;height:100%;display:flex;align-items:center;justify-content:center;scroll-snap-align:center}
-.modal .vf img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain}
-.modal .vf>div{color:#bbb;font-weight:700;text-align:center}.modal .vf .ico{width:40px;height:40px;display:block;margin:0 auto 8px;opacity:.6}
-.modal .mx{position:absolute;top:12px;right:12px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:34px;line-height:1;cursor:pointer;z-index:2;display:grid;place-items:center;padding:0 0 4px}
-.modal .mcont{position:absolute;top:24px;left:16px;color:#fff;font-size:15px;font-weight:800;background:rgba(0,0,0,.45);padding:4px 12px;border-radius:999px;z-index:2}
-.modal .ms{position:absolute;top:50%;transform:translateY(-50%);width:56px;height:56px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:36px;line-height:1;cursor:pointer;z-index:2;display:grid;place-items:center;padding:0 0 5px}
-.modal .ms.e{left:16px}.modal .ms.d{right:16px}.modal .ms:disabled{opacity:0;pointer-events:none}
-.modal button:hover{background:rgba(255,255,255,.3)}
-@media(hover:none){.modal .ms{display:none}}
+.modal{position:fixed;inset:0;z-index:60;background:rgba(10,12,6,.92);display:none;flex-direction:column;justify-content:center;padding:16px}
+.modal.on{display:flex}
+.modal .tr{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;max-width:1100px;margin:0 auto;width:100%}
+.modal .mid{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/10;border-radius:16px}
+.modal .ctl{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.modal .ctl button{min-width:48px;min-height:48px;border-radius:999px;border:0;background:#fff;color:#1B1F15;font:800 16px 'Nunito Sans',sans-serif;cursor:pointer;padding:0 16px}
 </style>
 <section id="detalhe"><div class="wrap" id="detalheConteudo"></div></section>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Fotos do imóvel"><div class="tr" id="modalTr"></div>
-  <span class="mcont" id="mCont" aria-live="polite"></span>
-  <button type="button" class="mx" id="mFechar" aria-label="Fechar">×</button>
-  <button type="button" class="ms e" id="mAnt" aria-label="Foto anterior">‹</button><button type="button" class="ms d" id="mProx" aria-label="Próxima foto">›</button></div>
+  <div class="ctl"><button type="button" id="mAnt" aria-label="Foto anterior">‹</button><button type="button" id="mFechar">Fechar</button><button type="button" id="mProx" aria-label="Próxima foto">›</button></div></div>
 
 <style>
 .rodape{background:var(--claro);color:var(--tx);font-size:14px;padding:56px 0 90px;color-scheme:light}
@@ -570,11 +552,9 @@ $('altos').innerHTML = altos.map(i => `<a class="alto" href="#imovel-${esc(i.slu
 $('verAltos').addEventListener('click', e => { e.preventDefault(); limpar(); f.soDestaque=false; $('fPreco').value=''; listar(); irLista(); });
 
 // Página do imóvel
-// Rola um carrossel até a foto k
-const rolaPara = (el, k) => el.scrollTo({left:k*el.clientWidth, behavior:'smooth'});
 let modalN = 0;
 const detalhe = i => {
-  const n = i.fotos.length || 8; // sem fotos (exemplos): 8 espaços de foto
+  const n = Math.max(i.fotos.length, 8);
   const outros = imoveis.filter(o => o !== i && (grupo(o.tipo)===grupo(i.tipo) || o.bairro===i.bairro)).slice(0,3);
   document.title = `${i.titulo} — Montese Imóveis`;
   const msg = `Olá! Tenho interesse no imóvel Ref. ${i.ref} — ${i.titulo} (${brl(i.preco)}). Podemos agendar uma visita?`;
@@ -582,11 +562,7 @@ const detalhe = i => {
   <a class="voltar" href="#imoveis">Início / Imóveis / <b>${esc(i.bairro)}</b></a>
   <div class="d-cab"><div><div class="tipo">${esc(i.tipo.toUpperCase())} <span>· Ref. ${esc(i.ref)}</span></div><h1>${esc(i.titulo)}</h1>
    <div class="loc" style="margin-top:8px">${ic('pin')}${esc(i.bairro)}, Teresina - PI</div></div><div class="preco">${brl(i.preco)}</div></div>
-  <div class="gal">${[0,1,2,3,4].map(k => `<div class="mid" data-k="${k}">${fotoBox(i,k)}</div>`).join('')}${n>5?`<button class="mais" type="button" id="verFotos">Ver todas as ${n} fotos</button>`:''}</div>
-  <div class="galm"><div class="tr" id="galTr">${Array.from({length:n}, (_,k) => `<div class="mid" data-k="${k}">${fotoBox(i,k)}</div>`).join('')}</div>
-   <span class="cont" id="galCont">1 / ${n}</span>
-   <button type="button" class="gs e" id="galAnt" aria-label="Foto anterior" disabled>‹</button><button type="button" class="gs d" id="galProx" aria-label="Próxima foto"${n>1?'':' disabled'}>›</button>
-   <div class="bol" id="galBol" aria-hidden="true">${Array.from({length:n}, (_,k) => `<i${k?'':' class="on"'}></i>`).join('')}</div></div>
+  <div class="gal">${[0,1,2,3,4].map(k => `<div class="mid">${fotoBox(i,k)}${k===4?`<button class="mais" type="button" id="verFotos">Ver todas as ${n} fotos</button>`:''}</div>`).join('')}</div>
   <div class="d-corpo"><div>
    <div class="ficha">${i.quartos?`<div>${ic('cama')}<b>${i.quartos}</b>quartos</div><div>${ic('banho')}<b>${i.banheiros}</b>banheiros</div><div>${ic('carro')}<b>${i.vagas}</b>vagas</div>`:''}<div>${ic('area')}<b>${i.area} m²</b>${i.quartos?'área privativa':'área total'}</div></div>
    <h2>Sobre o imóvel</h2><p>${esc(i.descricao)}</p>
@@ -607,39 +583,13 @@ const detalhe = i => {
   const calc = () => { const pv = i.preco - (+$('sEnt').value.replace(/\D/g,'')||0), m = (+$('sPrazo').value||30)*12, j = (parseFloat($('sJuros').value.replace(',','.'))||0)/100/12;
     const pmt = pv<=0 ? 0 : j ? pv*j/(1-(1+j)**-m) : pv/m; $('sOut').textContent = brl(Math.max(0,pmt)) + '/mês'; };
   $('sim').addEventListener('input', calc); $('sim').addEventListener('submit', e => e.preventDefault()); calc();
-  // Visualizador: foto original (URL pública do Supabase, sem redimensionar), inteira (object-fit: contain)
-  $('modalTr').innerHTML = Array.from({length:n}, (_,k) => `<div class="vf">${i.fotos[k] ? `<img src="${esc(i.fotos[k])}" alt="${esc(i.titulo)} — foto ${k+1}" loading="lazy" decoding="async">` : `<div>${ic('foto')}Foto ${k+1} do imóvel</div>`}</div>`).join('');
-  $('detalheConteudo').querySelectorAll('.gal .mid, .galm .mid').forEach(m => m.onclick = () => abreFotos(+m.dataset.k));
-  if ($('verFotos')) $('verFotos').onclick = () => abreFotos(0);
-  // Carrossel do celular
-  const gt = $('galTr'), bol = [...$('galBol').children];
-  const galAtual = () => Math.round(gt.scrollLeft / gt.clientWidth);
-  let galAlvo = null;
-  const galMarca = () => { const k = Math.min(n-1, Math.max(0, galAtual())); if (k === galAlvo && gt.scrollLeft % gt.clientWidth < 2) galAlvo = null;
-    $('galCont').textContent = `${k+1} / ${n}`; bol.forEach((b,j) => b.classList.toggle('on', j===k));
-    $('galAnt').disabled = k===0; $('galProx').disabled = k===n-1; };
-  let galRaf = 0; gt.addEventListener('scroll', () => { cancelAnimationFrame(galRaf); galRaf = requestAnimationFrame(galMarca); }, {passive:true});
-  gt.addEventListener('scrollend', () => galAlvo = null);
-  const galVai = d => { galAlvo = Math.min(n-1, Math.max(0, (galAlvo ?? galAtual()) + d)); rolaPara(gt, galAlvo); };
-  $('galAnt').onclick = () => galVai(-1); $('galProx').onclick = () => galVai(1);
+  $('modalTr').innerHTML = Array.from({length:n}, (_,k) => `<div class="mid">${fotoBox(i,k)}</div>`).join('');
+  $('verFotos').onclick = () => { $('modal').classList.add('on'); $('mFechar').focus(); };
 };
-let vAlvo = null;
-const vAtual = () => { const t = $('modalTr'); return Math.round(t.scrollLeft / t.clientWidth); };
-const vPrepara = () => { const t = $('modalTr'), vs = t.children, k = Math.min(vs.length-1, Math.max(0, vAtual())); if (k === vAlvo && t.scrollLeft % t.clientWidth < 2) vAlvo = null;
-  $('mCont').textContent = `${k+1} / ${vs.length}`; $('mAnt').disabled = k===0; $('mProx').disabled = k===vs.length-1;
-  [k-1, k, k+1].forEach(j => { const im = vs[j]?.querySelector('img'); if (im && im.loading !== 'eager') im.loading = 'eager'; }); }; // vizinhas antes
-let vRaf = 0; $('modalTr').addEventListener('scroll', () => { cancelAnimationFrame(vRaf); vRaf = requestAnimationFrame(vPrepara); }, {passive:true});
-let vVolta = null;
-const abreFotos = k => { vVolta = document.activeElement; const m = $('modal'), t = $('modalTr');
-  document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
-  m.classList.add('on'); t.scrollTo({left:k*t.clientWidth, behavior:'instant'}); vPrepara(); $('mFechar').focus(); };
-const fechaFotos = () => { if (!$('modal').classList.contains('on')) return; $('modal').classList.remove('on');
-  document.documentElement.style.overflow = ''; document.body.style.overflow = ''; vVolta?.focus?.({preventScroll:true}); };
-$('modalTr').addEventListener('scrollend', () => vAlvo = null);
-const passo = d => { const t = $('modalTr'); vAlvo = Math.min(t.children.length-1, Math.max(0, (vAlvo ?? vAtual()) + d)); rolaPara(t, vAlvo); };
+const passo = d => { const t = $('modalTr'); t.scrollBy({left:d*t.clientWidth, behavior:'smooth'}); };
 $('mAnt').onclick = () => passo(-1); $('mProx').onclick = () => passo(1);
-$('mFechar').onclick = fechaFotos;
-addEventListener('keydown', e => { if (!$('modal').classList.contains('on')) return; if (e.key==='Escape') fechaFotos(); if (e.key==='ArrowLeft') { e.preventDefault(); passo(-1); } if (e.key==='ArrowRight') { e.preventDefault(); passo(1); } });
+$('mFechar').onclick = () => $('modal').classList.remove('on');
+addEventListener('keydown', e => { if (!$('modal').classList.contains('on')) return; if (e.key==='Escape') $('modal').classList.remove('on'); if (e.key==='ArrowLeft') passo(-1); if (e.key==='ArrowRight') passo(1); });
 
 // Formulários -> WhatsApp com mensagem pronta
 const envia = (form, origem, montar) => form.addEventListener('submit', async e => {
@@ -658,7 +608,7 @@ const rota = () => {
   const h = location.hash.slice(1);
   const im = h.startsWith('imovel-') && imoveis.find(i => i.slug === h.slice(7));
   $('home').style.display = im ? 'none' : ''; $('detalhe').style.display = im ? 'block' : 'none';
-  $('menu').classList.remove('aberto'); fechaFotos();
+  $('menu').classList.remove('aberto'); $('modal').classList.remove('on');
   if (im) { detalhe(im); scrollTo(0,0); return; }
   document.title = 'Montese Imóveis';
   const atalhos = {casas:'Casa', apartamentos:'Apartamento', terrenos:'Terreno'};
