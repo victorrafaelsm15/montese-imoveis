@@ -134,6 +134,8 @@ async function conversar(body) {
     ultima.content.push({ type: 'text', text: contexto });
   } else mensagens.push({ role: 'user', content: contexto });
 
+  const chave = process.env.ANTHROPIC_API_KEY || '';
+  if (!chave.trim()) throw new ErroHttp(500, 'A variável ANTHROPIC_API_KEY não chegou a esta publicação da Vercel. Publique de novo depois de salvar a variável.');
   let resposta;
   try {
     resposta = await claude().beta.messages.create({
@@ -146,6 +148,11 @@ async function conversar(body) {
       fallbacks: 'default',
     });
   } catch (e) {
+    // Log do erro real da Anthropic (sem a chave): status, tipo, mensagem e um diagnóstico do formato da chave.
+    console.error('[assistente] erro da Anthropic', JSON.stringify({
+      status: e?.status, tipo: e?.error?.error?.type, mensagem: e?.error?.error?.message || e?.message, request_id: e?.requestID || e?.request_id,
+      chave: { tamanho: chave.length, prefixo_padrao: chave.startsWith('sk-ant-'), espacos_ou_quebras: /\s/.test(chave), aspas: /["']/.test(chave) },
+    }));
     if (e instanceof Anthropic.AuthenticationError) throw new ErroHttp(500, 'A chave da IA (ANTHROPIC_API_KEY) não está configurada ou é inválida na Vercel.');
     if (e instanceof Anthropic.RateLimitError) throw new ErroHttp(503, 'A IA está ocupada agora. Tente de novo em um minuto.');
     if (e instanceof Anthropic.BadRequestError) throw new ErroHttp(502, `A IA recusou o pedido: ${e.message}`);
