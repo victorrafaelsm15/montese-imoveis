@@ -517,6 +517,9 @@ const listar = () => {
       (!soFavs || favs.includes(i.ref)) && (filtrando || !f.soDestaque || i.destaque));
   $('tituloLista').textContent = soFavs ? 'Meus favoritos' : filtrando ? `${r.length} ${r.length===1?'imóvel encontrado':'imóveis encontrados'} em Teresina` : 'Destaques em Teresina';
   $('lista').innerHTML = r.length ? r.map(card).join('') : `<div class="vazio">${soFavs?'Você ainda não favoritou nenhum imóvel. Toque no coração dos cards para guardar aqui.':'Nenhum imóvel com esses filtros. A corretora pode ter opções que ainda não estão no site:'} <a href="${zap('Olá! Procuro um imóvel em Teresina e não encontrei no site.')}" target="_blank" rel="noopener">fale pelo WhatsApp</a>.</div>`;
+  const vendoTodos = !filtrando && !f.soDestaque;
+  $('limpar').textContent = vendoTodos ? 'Ver menos ↑' : `Ver todos (${imoveis.length}) →`;
+  $('limpar').setAttribute('aria-expanded', vendoTodos);
 };
 const marcaAba = () => document.querySelectorAll('#abas button').forEach(x => x.setAttribute('aria-pressed', x.dataset.tipo === f.tipo));
 const irLista = () => { if (location.hash.startsWith('#imovel-')) location.hash = 'imoveis'; else $('imoveis').scrollIntoView(); };
@@ -526,7 +529,11 @@ $('busca').addEventListener('submit', e => { e.preventDefault(); soFavs=false; l
 ['fBairro','fPreco'].forEach(id => $(id).addEventListener('change', () => { soFavs=false; listar(); }));
 ['fMin','fTxt'].forEach(id => $(id).addEventListener('input', listar));
 const limpar = () => { $('busca').reset(); f.tipo=''; f.quartos=0; soFavs=false; marcaAba(); document.querySelectorAll('#quartos button').forEach(y => y.setAttribute('aria-pressed', y.dataset.q==='0')); };
-$('limpar').addEventListener('click', () => { limpar(); f.soDestaque = false; listar(); });
+$('limpar').addEventListener('click', () => {
+  const menos = $('limpar').getAttribute('aria-expanded') === 'true';
+  limpar(); f.soDestaque = menos; listar();
+  if (menos) $('imoveis').scrollIntoView();
+});
 document.addEventListener('click', e => {
   const chip = e.target.closest('[data-bairro],[data-tipo],[data-fav]');
   if (chip && (chip.closest('.chips') || chip.closest('#menuBairros'))) {
