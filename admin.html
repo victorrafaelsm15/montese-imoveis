@@ -115,6 +115,7 @@ textarea{min-height:120px;resize:vertical;font-weight:500;line-height:1.5}
 .im .capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .im .capa .ico{width:34px;height:34px;display:block;margin:0 auto 4px}
 .selos{position:absolute;top:10px;left:10px;right:10px;display:flex;gap:6px;flex-wrap:wrap}
+.ig{display:block;margin-top:4px;font-size:13px;font-weight:700;color:var(--mute)}.ig b{color:var(--ink)}.ig.ok b{color:#2F7D4A}.ig.erro b{color:var(--erro)}.ig a{color:inherit}
 .selo{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.94);color:var(--mute)}
 .selo.disp{background:#2F7D4A;color:#fff}.selo.res{background:#E9A800;color:#1B1F15}.selo.vend{background:var(--erro);color:#fff}.selo.dest{background:var(--ouro);color:#1B1F15}.selo.ocu{background:#1B1F15;color:#fff}
 .nfotos{position:absolute;right:10px;bottom:10px;background:rgba(20,24,14,.75);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
@@ -291,6 +292,8 @@ const carregar = async () => {
   if (error) { imoveis = []; listar(); return msg($('aviso'), 'Não foi possível carregar os imóveis. ' + erroAmigavel(error), 'erro'); }
   imoveis = data; listar();
 };
+const IGST = {pendente:'Ainda não publicado', publicando:'Publicando…', publicado:'Publicado', erro:'Erro ao publicar'};
+const igLinha = i => !i.instagram_status ? '' : `<span class="ig ${i.instagram_status==='publicado'?'ok':i.instagram_status==='erro'?'erro':''}">Instagram: ${i.instagram_status==='publicado'&&i.instagram_permalink&&/^https:\/\/(www\.)?instagram\.com\//.test(i.instagram_permalink)?`<a href="${esc(i.instagram_permalink)}" target="_blank" rel="noopener"><b>Publicado ↗</b></a>`:`<b>${IGST[i.instagram_status]||esc(i.instagram_status)}</b>`}</span>`;
 const ST = {disponivel:['disp','Disponível'], reservado:['res','Reservado'], vendido:['vend','Vendido']};
 const listar = () => {
   const t = $('busca').value.trim().toLowerCase(), s = $('fStatus').value;
@@ -303,7 +306,7 @@ const listar = () => {
       <span class="selos"><span class="selo ${ST[i.status][0]}">${ST[i.status][1]}</span>${i.destaque?'<span class="selo dest">Destaque</span>':''}${!i.publicado?'<span class="selo ocu">Oculto</span>':''}${i.finalidade==='aluguel'?'<span class="selo">Aluguel</span>':''}</span>
       <span class="nfotos">${(i.fotos||[]).length} foto(s)</span></button>
     <div class="inf"><span class="ref">${esc(i.ref)} · ${esc(i.tipo.toUpperCase())}</span><h3>${esc(i.titulo)}</h3>
-      <span class="loc">${ic('pin')}${esc(i.bairro)}, Teresina</span><span class="preco">${brl(i.preco)}</span></div>
+      <span class="loc">${ic('pin')}${esc(i.bairro)}, Teresina</span><span class="preco">${brl(i.preco)}</span>${igLinha(i)}</div>
     <div class="acoes"><button class="btn peq esc" type="button" data-edita="${i.id}">Editar</button>${i.status!=='vendido'?`<button class="btn peq" type="button" data-vendido="${i.id}">Vendido</button>`:''}</div></article>`).join('')
     : `<div class="vazio">${imoveis.length ? 'Nenhum imóvel encontrado com esse filtro.' : `<b style="color:var(--ink);font-size:17px">Nenhum imóvel cadastrado ainda</b><br>Comece pelo primeiro: título, preço, bairro e fotos.<br><button class="btn ouro" type="button" id="novo2">${ic('mais')}Cadastrar o primeiro imóvel</button>`}</div>`;
   $('novo2') && ($('novo2').onclick = () => abrir());

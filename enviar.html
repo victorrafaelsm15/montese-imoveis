@@ -65,6 +65,10 @@ textarea#texto{min-height:150px;resize:vertical}
 .digitando{display:inline-flex;gap:5px;padding:16px 18px}
 .video-ok video{display:block;width:100%;max-width:260px;aspect-ratio:9/16;margin-top:10px;border-radius:12px;background:#000}
 .video-ok a{display:inline-block;margin-top:8px;font-weight:800;color:var(--oliva)}
+.insta .leg{margin-top:8px;padding:12px;border-radius:12px;background:#FBFAF7;border:1px solid var(--line);font-size:15px;white-space:pre-wrap}
+.insta textarea{margin-top:8px;min-height:220px;font-size:15px}
+.insta .bt{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.insta .bt .btn{min-height:44px;padding:0 10px;font-size:15px}
 .gira{display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;border:2px solid var(--line);border-top-color:var(--ouro2);border-radius:50%;animation:gira 1s linear infinite}
 @keyframes gira{to{transform:rotate(360deg)}}
 .digitando i{width:8px;height:8px;border-radius:50%;background:#B7B29E;animation:pula 1s infinite}
@@ -265,10 +269,10 @@ var atualizaBotao = function () {
 };
 $('texto').addEventListener('input', function () { atualizaBotao(); salva(); });
 
-var api = async function (corpo) {
+var api = async function (corpo, rota) {
   var s = await sessao();
   if (!s) { location.reload(); throw new Error('Sessão expirada.'); }
-  var r = await fetch('/api/assistente', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.access_token }, body: JSON.stringify(corpo) });
+  var r = await fetch(rota || '/api/assistente', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + s.access_token }, body: JSON.stringify(corpo) });
   var j = {}; try { j = await r.json(); } catch (e) {}
   if (!r.ok) throw new Error(j.erro || ('Erro ' + r.status + ' no servidor.'));
   return j;
@@ -368,7 +372,7 @@ var acompanhaVideo = function (id) {
       el.className = 'bolha ia video-ok';
       el.innerHTML = '<b>Vídeo pronto!</b>\n<video controls playsinline preload="metadata" poster="' + esc(capa) + '" src="' + esc(v.video_url) + '"></video>' +
         '<a href="' + esc(v.video_url) + '" target="_blank" rel="noopener" download>Baixar o vídeo</a>';
-      rola(); return;
+      rola(); ofereceInstagram(id); return;
     }
     if (v.video_status === 'erro') { el.remove(); return falhaVideo(id, 'Não consegui montar o vídeo.'); }
     if (Date.now() - inicio > 12 * 60 * 1000) { el.remove(); return falhaVideo(id, 'O vídeo está demorando mais que o normal.'); }
@@ -384,6 +388,49 @@ var falhaVideo = function (id, msg) {
     catch (err) { this.disabled = false; this.textContent = 'Tentar de novo'; el.firstChild.textContent = err.message + '\n'; }
   };
   rola();
+};
+
+// ---------- Instagram (só publica quando ela toca no botão) ----------
+var IG = '/api/instagram';
+var ofereceInstagram = async function (id) {
+  var el = bolha('ia insta', '<span class="gira" aria-hidden="true"></span>Escrevendo a legenda para o Instagram…');
+  var texto;
+  try { texto = (await api({ acao: 'legenda', id: id }, IG)).legenda; }
+  catch (err) {
+    el.className = 'bolha erro';
+    el.innerHTML = esc(err.message) + '\n<button class="btn" type="button" style="margin-top:8px">Escrever a legenda de novo</button>';
+    el.querySelector('button').onclick = function () { el.remove(); ofereceInstagram(id); };
+    return;
+  }
+  el.innerHTML = '<b>Legenda para o Instagram</b><div class="leg"></div><textarea hidden aria-label="Legenda do Instagram"></textarea>' +
+    '<div class="bt"><button class="btn" type="button" data-ig="editar">Editar legenda</button><button class="btn ouro" type="button" data-ig="publicar">Publicar no Instagram</button></div>';
+  var leg = el.querySelector('.leg'), ta = el.querySelector('textarea'), bEd = el.querySelector('[data-ig=editar]'), bPub = el.querySelector('[data-ig=publicar]');
+  leg.textContent = texto; ta.value = texto; rola();
+  bEd.onclick = function () {
+    if (ta.hidden) { ta.hidden = false; leg.hidden = true; ta.focus(); bEd.textContent = 'Pronto'; }
+    else { leg.textContent = ta.value.trim(); ta.hidden = true; leg.hidden = false; bEd.textContent = 'Editar legenda'; }
+  };
+  bPub.onclick = function () { publicaInstagram(id, ta.value.trim(), el, bEd, bPub); };
+};
+var publicaInstagram = async function (id, texto, el, bEd, bPub) {
+  if (!texto) { bolha('erro', 'Escreva a legenda antes de publicar.'); return; }
+  bEd.disabled = true; bPub.disabled = true; bPub.textContent = 'Enviando…';
+  var st = bolha('ia', '<span class="gira" aria-hidden="true"></span>Enviando o vídeo ao Instagram. Leva 1 a 2 minutos.');
+  var volta = function (msg) {
+    st.remove(); bEd.disabled = false; bPub.disabled = false; bPub.textContent = 'Publicar no Instagram'; bolha('erro', esc(msg));
+  };
+  try {
+    var c = (await api({ acao: 'preparar', id: id, legenda: texto }, IG)).container, inicio = Date.now(), s;
+    do {
+      await new Promise(function (ok) { setTimeout(ok, 5000); });
+      s = await api({ acao: 'status', container: c }, IG);
+      if (s.status_code === 'ERROR' || s.status_code === 'EXPIRED') return volta('O Instagram não aceitou o vídeo' + (s.status ? ' (' + s.status + ')' : '') + '. Tente de novo.');
+    } while (s.status_code !== 'FINISHED' && Date.now() - inicio < 5 * 60 * 1000);
+    if (s.status_code !== 'FINISHED') return volta('O Instagram está demorando para processar o vídeo. Tente de novo em alguns minutos.');
+    var p = await api({ acao: 'publicar', id: id, container: c }, IG);
+    st.remove(); el.querySelector('.bt').remove(); el.querySelector('textarea').remove();
+    bolha('ia', '<b>Publicado no Instagram!</b>' + (p.permalink ? '\n<a href="' + esc(p.permalink) + '" target="_blank" rel="noopener"><b>Ver o post</b></a>' : ''));
+  } catch (err) { volta(err.message); }
 };
 
 // ---------- conteúdo compartilhado (Android) e rascunho ----------
