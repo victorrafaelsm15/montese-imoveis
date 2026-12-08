@@ -26,10 +26,13 @@ const credenciais = () => {
 
 function erroGraph(e, status) {
   const { code, error_subcode: sub, message, error_user_msg: msgUsuario, fbtrace_id: trace } = e || {};
-  const detalhe = { status, code, subcode: sub, mensagem: msgUsuario || message, fbtrace_id: trace };
+  const t = (process.env.INSTAGRAM_ACCESS_TOKEN || '').trim();
+  const detalhe = { status, code, subcode: sub, mensagem: msgUsuario || message, fbtrace_id: trace,
+    tipo_token: t.startsWith('EAA') ? 'Facebook (EAA…)' : t.startsWith('IG') ? 'Instagram Login (IG…)' : 'desconhecido', versao_api: GRAPH.split('/').pop() };
   console.error('[instagram] erro da Graph API', JSON.stringify(detalhe));
   let msg;
-  if (code === 190) msg = 'O token do Instagram venceu ou foi revogado. Gere um novo e troque INSTAGRAM_ACCESS_TOKEN na Vercel.';
+  if (/api access blocked/i.test(String(message))) msg = 'A Meta bloqueou o acesso deste app à API (API access blocked). Isso se resolve no painel do app em developers.facebook.com.';
+  else if (code === 190) msg = 'O token do Instagram venceu ou foi revogado. Gere um novo e troque INSTAGRAM_ACCESS_TOKEN na Vercel.';
   else if (code === 10 || (code >= 200 && code < 300)) msg = 'O token do Instagram não tem permissão para publicar (instagram_content_publish).';
   else if ([4, 9, 17, 32, 613].includes(code)) msg = 'O Instagram limitou as publicações por agora. Tente de novo mais tarde.';
   else if (sub === 2207026 || /video|vídeo|aspect|duration/i.test(String(message))) msg = `O Instagram recusou o vídeo: ${msgUsuario || message}`;
