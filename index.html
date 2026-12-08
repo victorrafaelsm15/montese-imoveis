@@ -218,10 +218,18 @@ h2{font-size:clamp(26px,3.2vw,34px)}a{color:inherit}
 .rod a{font-weight:800;font-size:14px;text-decoration:none;color:var(--oliva);min-height:44px;display:flex;align-items:center}
 :root[data-theme=dark] .rod a{color:var(--ouro)}
 .vazio{grid-column:1/-1;padding:36px;text-align:center;border:1px dashed var(--line);border-radius:18px;color:var(--mute)}
+/* Ver mais / Ver menos */
+.vermais{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;margin:24px auto 0;padding:0 28px;border-radius:999px;border:0;background:light-dark(var(--esc),var(--ouro));color:light-dark(#fff,#1B1F15);font:800 15px 'Nunito Sans',sans-serif;cursor:pointer}
+.vermais:hover{background:light-dark(var(--oliva),#E6C565)}.vermais[hidden]{display:none}
+.vermais svg{width:18px;height:18px;transition:transform .3s ease}.vermais[aria-expanded=true] svg{transform:rotate(180deg)}
+#lista.fechada>.card:nth-child(n+7),#altos.fechada>.alto:nth-child(n+4){display:none}
+@media(max-width:700px){#lista.fechada>.card:nth-child(n+4){display:none}.vermais{width:100%}}
+@media(prefers-reduced-motion:reduce){.vermais svg{transition:none}}
 </style>
 <section class="secao" id="imoveis"><div class="wrap">
   <div class="cab"><div><div class="olho">SELEÇÃO MONTESE</div><h2 id="tituloLista">Destaques em Teresina</h2></div><button type="button" id="limpar">Ver todos (<span id="total"></span>) →</button></div>
-  <div class="grade" id="lista"></div>
+  <div class="grade fechada" id="lista"></div>
+  <button type="button" class="vermais" id="maisLista" aria-expanded="false" aria-controls="lista" hidden></button>
   <p class="nota" id="notaExemplo" style="margin-top:16px">Imóveis, valores e fotos de exemplo — serão substituídos pelos cadastrados no painel da imobiliária.</p>
 </div></section>
 
@@ -240,7 +248,8 @@ h2{font-size:clamp(26px,3.2vw,34px)}a{color:inherit}
 </style>
 <section class="secao escura"><div class="wrap">
   <div class="cab"><div><div class="olho">ALTO PADRÃO</div><h2>Imóveis exclusivos em Teresina</h2></div><a href="#imoveis" id="verAltos">Ver todos →</a></div>
-  <div class="altos" id="altos"></div>
+  <div class="altos fechada" id="altos"></div>
+  <button type="button" class="vermais" id="maisAltos" aria-expanded="false" aria-controls="altos" hidden></button>
 </div></section>
 
 <style>
@@ -535,6 +544,7 @@ const listar = () => {
       (!soFavs || favs.includes(i.ref)) && (filtrando || !f.soDestaque || i.destaque));
   $('tituloLista').textContent = soFavs ? 'Meus favoritos' : filtrando ? `${r.length} ${r.length===1?'imóvel encontrado':'imóveis encontrados'} em Teresina` : 'Destaques em Teresina';
   $('lista').innerHTML = r.length ? r.map(card).join('') : `<div class="vazio">${soFavs?'Você ainda não favoritou nenhum imóvel. Toque no coração dos cards para guardar aqui.':'Nenhum imóvel com esses filtros. A corretora pode ter opções que ainda não estão no site:'} <a href="${zap('Olá! Procuro um imóvel em Teresina e não encontrei no site.')}" target="_blank" rel="noopener">fale pelo WhatsApp</a>.</div>`;
+  $('maisLista').recolhe?.();
 };
 const marcaAba = () => document.querySelectorAll('#abas button').forEach(x => x.setAttribute('aria-pressed', x.dataset.tipo === f.tipo));
 const irLista = () => { if (location.hash.startsWith('#imovel-')) location.hash = 'imoveis'; else $('imoveis').scrollIntoView(); };
@@ -564,10 +574,27 @@ document.addEventListener('click', e => {
 });
 
 // Alto padrão
-const altos = [...imoveis].sort((a,b) => b.preco - a.preco).slice(0,3);
+const altos = [...imoveis].sort((a,b) => b.preco - a.preco).slice(0,6);
 $('altos').innerHTML = altos.map(i => `<a class="alto" href="#imovel-${esc(i.slug)}">${i.fotos[0]?`<img src="${esc(i.fotos[0])}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">`:`<div class="ph"><div>${ic('foto')}Foto do imóvel</div></div>`}
   <span class="tag">Alto padrão</span><div class="tx"><h3>${esc(i.tipo)} — ${esc(i.bairro)}, Teresina</h3><b>${brl(i.preco)}</b></div></a>`).join('');
 $('verAltos').addEventListener('click', e => { e.preventDefault(); limpar(); f.soDestaque=false; $('fPreco').value=''; listar(); irLista(); });
+
+// "Ver mais" / "Ver menos": mostra só os primeiros (3 no celular, 6 no computador na lista; 3 no alto padrão)
+const noCelular = matchMedia('(max-width:700px)'), semMovimento = matchMedia('(prefers-reduced-motion:reduce)');
+const setinha = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+const verMais = (lista, botao, limite, itemSel) => {
+  const desenha = () => { const total = lista.querySelectorAll(':scope > ' + itemSel).length, lim = limite(), resto = total - lim;
+    const aberto = !lista.classList.contains('fechada');
+    botao.hidden = resto <= 0; botao.setAttribute('aria-expanded', aberto);
+    botao.innerHTML = aberto ? `Ver menos ${setinha}` : `Ver mais ${resto} ${resto === 1 ? 'imóvel' : 'imóveis'} ${setinha}`; };
+  botao.recolhe = () => { lista.classList.add('fechada'); desenha(); };
+  botao.addEventListener('click', () => {
+    if (lista.classList.toggle('fechada')) lista.closest('section').querySelector('.cab').scrollIntoView({behavior: semMovimento.matches ? 'auto' : 'smooth', block:'start'});
+    desenha(); });
+  noCelular.addEventListener('change', desenha); desenha();
+};
+verMais($('lista'), $('maisLista'), () => noCelular.matches ? 3 : 6, '.card');
+verMais($('altos'), $('maisAltos'), () => 3, '.alto');
 
 // Página do imóvel
 // Rola um carrossel até a foto k
