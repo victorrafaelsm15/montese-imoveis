@@ -77,9 +77,14 @@ def http(metodo, url, corpo=None, cabecalhos=None, tentativas=3):
         time.sleep(2 * (n + 1))
 
 
+def auth(k):
+    """Chave service_role antiga (JWT "eyJ...") vai também no Authorization; a nova (sb_secret_...) só no apikey."""
+    return {'apikey': k, **({'Authorization': f'Bearer {k}'} if k.startswith('eyJ') else {})}
+
+
 def rest(metodo, caminho, corpo=None):
     k = chave_servico()
-    cab = {'apikey': k, 'Authorization': f'Bearer {k}', 'Content-Type': 'application/json'}
+    cab = {**auth(k), 'Content-Type': 'application/json'}
     if metodo == 'PATCH':
         cab['Prefer'] = 'return=minimal'
     dados = json.dumps(corpo).encode() if corpo is not None else None
@@ -107,7 +112,7 @@ def url_foto(caminho):
 def envia(caminho_bucket, dados, tipo):
     k = chave_servico()
     http('POST', f'{SUPABASE_URL}/storage/v1/object/{BUCKET_VIDEOS}/{caminho_bucket}', dados,
-         {'apikey': k, 'Authorization': f'Bearer {k}', 'Content-Type': tipo, 'x-upsert': 'true',
+         {**auth(k), 'Content-Type': tipo, 'x-upsert': 'true',
           'Cache-Control': 'max-age=31536000'})
     return f'{SUPABASE_URL}/storage/v1/object/public/{BUCKET_VIDEOS}/{caminho_bucket}'
 
